@@ -1,0 +1,3084 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#023199" />
+  <title>FitMonde | Collectif communautaire à but non lucratif à Montréal</title>
+  <meta name="description" content="FitMonde est un collectif communautaire à but non lucratif du Grand Montréal. Cours, sport, bien-être et activités communautaires, gratuits ou à faible coût, ouverts à tous : nouveaux arrivants, immigrants et résidents de longue date." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="FitMonde | Collectif communautaire à but non lucratif à Montréal" />
+  <meta property="og:description" content="FitMonde est un collectif communautaire à but non lucratif du Grand Montréal. Cours, sport, bien-être et activités communautaires, gratuits ou à faible coût, ouverts à tous : nouveaux arrivants, immigrants et résidents de longue date." />
+  <meta property="og:image" content="https://fitmonde.org/images/fitmonde-logo-enhanced.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="images/fitmonde-favicon-64.png" />
+  <link rel="icon" type="image/x-icon" href="images/favicon.ico" />
+  <link rel="shortcut icon" href="images/favicon.ico" />
+  <link rel="apple-touch-icon" sizes="180x180" href="images/fitmonde-apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* ---- Core palette: pulled directly from the FitMonde logo's 5 brand colors ---- */
+      --navy: #023199;
+      --navy-deep: #021f63;
+      --blue: #3391cb;
+      --blue-soft: #e8f3fb;
+      --green: #12b262;
+      --green-deep: #0a7a42;
+      --green-soft: #e7f8ef;
+      --magenta: #b23084;
+      --magenta-soft: #faeaf4;
+      --gold: #f9bd38;
+      --gold-deep: #c98f10;
+      --gold-soft: #fef6e2;
+      --paper: #fbfcff;
+      --paper-dim: #f2f6fc;
+      --ink: #16213a;
+      --ink-soft: #2c3a57;
+      --muted: #5c6b85;
+      --line: #e1e8f5;
+      --line-strong: #c9d6ee;
+      --white: #ffffff;
+      --radius-sm: 10px;
+      --radius: 16px;
+      --radius-lg: 26px;
+      --shadow-sm: 0 2px 10px rgba(2,49,153,.06);
+      --shadow-md: 0 10px 32px rgba(2,49,153,.10);
+      --shadow-lg: 0 22px 60px rgba(2,49,153,.16);
+      --font-display: 'Baloo 2', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --nav-h: 78px;
+    }
+
+    [lang="fa"] {
+      --font-display: 'Vazirmatn', sans-serif;
+      --font-body: 'Vazirmatn', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: rgba(2,49,153,.12);
+      -webkit-text-size-adjust: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    [dir="rtl"] body { line-height: 1.85; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .container { width: min(1180px, calc(100% - 48px)); margin: 0 auto; position: relative; }
+    section[id], main[id] { scroll-margin-top: calc(var(--nav-h) + 12px); }
+    ::selection { background: var(--navy); color: var(--white); }
+
+    /* ---- Signature element: small terracotta waypoint markers beside each section label, echoing a route/journey thread ---- */
+    .waypoint {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .waypoint::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--navy);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1.5px var(--navy);
+      flex-shrink: 0;
+    }
+    .coord-tag {
+      font-family: var(--font-body);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--navy-deep);
+      display: inline-block;
+    }
+    [dir="rtl"] .coord-tag { letter-spacing: 0; }
+
+    .lang-switcher {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      background: var(--paper-dim);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 4px;
+      flex-shrink: 0;
+    }
+    .lang-btn {
+      border: none;
+      background: transparent;
+      border-radius: 6px;
+      padding: 5px 9px;
+      font-size: .8rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--muted);
+      transition: background .15s, color .15s;
+      font-family: var(--font-body);
+      letter-spacing: .01em;
+    }
+    .lang-btn:hover { background: var(--line); color: var(--ink); }
+    .lang-btn.active { background: var(--ink); color: var(--paper); }
+
+    .lang-btn[data-lang="fa"] {
+      font-family: 'Vazirmatn', sans-serif;
+      letter-spacing: 0;
+    }
+    .force-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+      display: inline-block;
+    }
+    [dir="rtl"] .force-ltr {
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: left;
+    }
+    .mini-card.wide { grid-column: 1 / -1; }
+
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(251,252,255,.90);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      transition: box-shadow .3s ease;
+    }
+    .topbar.scrolled { box-shadow: 0 4px 24px rgba(22,33,58,.08); }
+    .nav {
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: var(--ink);
+      font-size: 1.5rem;
+      flex-shrink: 0;
+    }
+    [dir="rtl"] .brand { letter-spacing: 0; }
+    .brand img { width: 46px; height: 46px; object-fit: contain; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      font-size: .92rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      display: inline-flex;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      color: var(--ink-soft);
+      transition: background .18s, color .18s;
+      white-space: nowrap;
+    }
+    .nav-links a:hover { background: var(--green-soft); color: var(--green-deep); }
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: none;
+      cursor: pointer;
+      border-radius: var(--radius-sm);
+      padding: 13px 24px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: .93rem;
+      letter-spacing: .01em;
+      background: var(--navy);
+      color: var(--white);
+      box-shadow: 0 6px 18px rgba(2,49,153,.26);
+      transition: transform .18s, box-shadow .18s, background .18s;
+      white-space: nowrap;
+      min-height: 46px;
+    }
+    .btn:hover { transform: translateY(-2px); background: var(--navy-deep); box-shadow: 0 10px 26px rgba(2,49,153,.32); }
+    .btn:active { transform: translateY(0); }
+    .btn.secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--line-strong); box-shadow: none; }
+    .btn.secondary:hover { background: var(--paper-dim); box-shadow: none; transform: translateY(-2px); }
+    .btn.white { background: var(--white); color: var(--navy-deep); box-shadow: 0 4px 14px rgba(0,0,0,.12); }
+    .btn.white:hover { background: #f5f8ff; box-shadow: 0 8px 22px rgba(0,0,0,.16); }
+
+    .hamburger { display: none; flex-direction: column; align-items: center; justify-content: center; gap: 5px; background: none; border: none; cursor: pointer; width: 46px; height: 46px; padding: 0; border-radius: 10px; }
+    .hamburger span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; transition: transform .3s, opacity .2s; }
+    .hamburger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.is-open span:nth-child(2) { opacity: 0; }
+    .hamburger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: var(--nav-h) 0 0;
+      background: rgba(251,252,255,.98);
+      backdrop-filter: blur(18px);
+      padding: 20px 24px 28px;
+      flex-direction: column;
+      gap: 8px;
+      z-index: 99;
+      overflow-y: auto;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-lang { display: flex; gap: 8px; margin-bottom: 8px; }
+    .mobile-lang .lang-btn { flex: 1; padding: 10px; font-size: .9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); text-align: center; }
+    .mobile-lang .lang-btn.active { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+    .mobile-menu a { padding: 14px 18px; border-radius: var(--radius); font-size: 1rem; font-weight: 700; color: var(--ink-soft); border: 1px solid var(--line); text-align: center; font-family: var(--font-body); }
+    .mobile-menu a:hover { background: var(--paper-dim); color: var(--navy); }
+    .mobile-menu a.btn { color: var(--white); background: var(--navy); border-color: transparent; margin-top: 6px; }
+    .mobile-menu a.btn:hover { color: var(--white); background: var(--navy-deep); }
+
+    /* ---------------- Site photo header ---------------- */
+    .site-photo-header {
+      position: relative;
+      margin: 0;
+      width: 100%;
+      height: clamp(400px, 45vw, 560px);
+      overflow: hidden;
+      background: #071d4e;
+      border-bottom: 1px solid var(--line);
+      isolation: isolate;
+    }
+    .site-photo-header img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      filter: brightness(1) saturate(.94) contrast(.96);
+    }
+    .site-photo-caption {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      display: grid;
+      place-items: center;
+      margin: 0;
+      padding: clamp(20px, 4vw, 48px);
+      color: #fff;
+      font-family: var(--font-display);
+      text-align: center;
+    }
+    .photo-identity {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      max-width: 780px;
+      gap: clamp(13px, 1.8vw, 24px);
+    }
+    .site-photo-header .photo-identity-logo {
+      display: block;
+      width: clamp(116px, 13vw, 184px);
+      height: auto;
+      aspect-ratio: 300 / 254;
+      flex-shrink: 0;
+      object-fit: contain;
+      opacity: 1;
+      filter: drop-shadow(0 0 1.3px rgba(255,255,255,.98))
+              drop-shadow(0 0 10px rgba(255,255,255,.68))
+              drop-shadow(0 4px 10px rgba(7,29,78,.28));
+      margin: 0 0 3px;
+    }
+    .photo-identity-label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.6vw, 20px);
+      max-width: 100%;
+      font-size: clamp(.8rem, 1.2vw, 1rem);
+      font-weight: 500;
+      line-height: 1.7;
+      color: rgba(255,255,255,.94);
+      text-shadow: 0 1px 5px rgba(7,29,78,.12);
+    }
+    .photo-identity-label span {
+      min-width: 0;
+      max-width: 30ch;
+      text-wrap: balance;
+    }
+    .photo-identity-label::before,
+    .photo-identity-label::after {
+      content: "";
+      width: clamp(16px, 3vw, 42px);
+      height: 1px;
+      flex-shrink: 0;
+      background: rgba(255,255,255,.5);
+    }
+    .photo-identity-name {
+      display: block;
+      max-width: 100%;
+      margin: 0;
+      color: #fff;
+      font-size: clamp(3rem, 8.2vw, 7rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.065em;
+      white-space: nowrap;
+      text-shadow: 0 4px 22px rgba(7,29,78,.14);
+    }
+    .photo-name-lead { font-weight: 800; }
+    .photo-name-tail { font-weight: 400; }
+    [dir="rtl"] .photo-identity-name {
+      font-size: clamp(3rem, 7.6vw, 6.5rem);
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    @media (max-width: 700px) {
+      .site-photo-caption { padding: 10px 16px; }
+      .photo-identity { gap: 4px; }
+      .site-photo-header .photo-identity-logo { width: 96px; margin-bottom: 2px; }
+      .photo-identity-label { gap: 10px; font-size: .8rem; }
+      .photo-identity-label::before,
+      .photo-identity-label::after { width: 18px; }
+      .photo-identity-name,
+      [dir="rtl"] .photo-identity-name { font-size: clamp(2.65rem, 11.5vw, 4.1rem); }
+    }
+    @media (max-width: 390px) {
+      .site-photo-header .photo-identity-logo { width: 88px; }
+    }
+    .site-photo-header::before {
+      content: "";
+      position: absolute;
+      inset: -12%;
+      z-index: 1;
+      pointer-events: none;
+      opacity: .91;
+      background:
+        linear-gradient(102deg,
+          rgba(2,49,153,1) 0%,
+          rgba(51,145,203,1) 24%,
+          rgba(18,178,98,1) 49%,
+          rgba(249,189,56,1) 74%,
+          rgba(178,48,132,1) 100%),
+        radial-gradient(ellipse 56% 92% at 8% 34%,
+          rgba(2,49,153,.18) 0%,
+          rgba(2,49,153,.09) 38%,
+          transparent 73%),
+        radial-gradient(ellipse 50% 84% at 34% 2%,
+          rgba(51,145,203,.16) 0%,
+          rgba(51,145,203,.08) 36%,
+          transparent 70%),
+        radial-gradient(ellipse 54% 86% at 51% 101%,
+          rgba(18,178,98,.14) 0%,
+          rgba(18,178,98,.07) 38%,
+          transparent 72%),
+        radial-gradient(ellipse 50% 82% at 73% 0%,
+          rgba(249,189,56,.16) 0%,
+          rgba(249,189,56,.08) 36%,
+          transparent 70%),
+        radial-gradient(ellipse 58% 92% at 96% 42%,
+          rgba(178,48,132,.18) 0%,
+          rgba(178,48,132,.09) 38%,
+          transparent 73%);
+      background-size: 100% 100%, 124% 124%, 130% 130%, 126% 126%, 132% 132%, 124% 124%;
+      background-position: 0% 50%, 0% 32%, 24% 0%, 48% 100%, 72% 0%, 100% 40%;
+      filter: blur(22px) saturate(1.08);
+      transform: scale(1.045);
+      animation: fitmonde-brand-flow 24s cubic-bezier(.45,.05,.25,1) infinite alternate;
+      will-change: background-position, opacity;
+    }
+    .site-photo-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        linear-gradient(rgba(7,29,78,.08), rgba(7,29,78,.08)),
+        linear-gradient(180deg,
+          rgba(2,31,99,.10) 0%,
+          rgba(2,31,99,.03) 46%,
+          rgba(2,31,99,.14) 100%);
+    }
+    @keyframes fitmonde-brand-flow {
+      0% {
+        background-position: 0% 50%, 0% 32%, 24% 0%, 48% 100%, 72% 0%, 100% 40%;
+        opacity: .91;
+      }
+      50% {
+        background-position: 0% 50%, 14% 18%, 38% 14%, 57% 86%, 62% 16%, 88% 55%;
+        opacity: .91;
+      }
+      100% {
+        background-position: 0% 50%, 28% 39%, 51% 4%, 39% 76%, 51% 6%, 73% 33%;
+        opacity: .91;
+      }
+    }
+
+    /* ---------------- Hero ---------------- */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 88px 0 84px;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 56px;
+      align-items: center;
+    }
+    .globe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 14px 7px 10px;
+      background: var(--green-soft);
+      color: var(--green-deep);
+      border: 1px solid rgba(18,178,98,.3);
+      border-radius: 999px;
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: .85rem;
+      letter-spacing: .01em;
+      margin-bottom: 24px;
+    }
+    [dir="rtl"] .globe-badge { padding: 7px 10px 7px 14px; }
+    .globe-badge-icon { font-size: 1rem; line-height: 1; }
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5.4vw, 4.4rem);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin: 0;
+      color: var(--ink);
+    }
+    [dir="rtl"] h1 { letter-spacing: 0; line-height: 1.3; }
+    h1 em { font-style: normal; color: var(--magenta); }
+    h1 .accent-sage { color: var(--green-deep); font-style: normal; }
+    .hero-desc { color: var(--muted); font-size: 1.14rem; max-width: 580px; margin: 24px 0 0; line-height: 1.7; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+    .hero-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 32px 30px; box-shadow: var(--shadow-lg); }
+    .hero-card-head { margin-bottom: 22px; }
+    .hero-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--paper-dim);
+      color: var(--navy-deep);
+      border: 1px solid var(--line);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    [dir="rtl"] .hero-kicker { letter-spacing: 0; }
+    .hero-card-title { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; margin: 0 0 10px; letter-spacing: -.01em; }
+    [dir="rtl"] .hero-card-title { font-weight: 700; letter-spacing: 0; }
+    .hero-card-desc { color: var(--muted); font-size: .96rem; line-height: 1.7; margin: 0; }
+    .quick-list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .quick-item { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius); background: var(--paper-dim); font-size: .93rem; font-weight: 600; color: var(--ink-soft); border: 1px solid var(--line); }
+    [dir="rtl"] .quick-list { direction: rtl; }
+    [dir="rtl"] .quick-item { flex-direction: row; direction: rtl; text-align: right; }
+    .quick-item span:last-child { flex: 1; }
+    [dir="rtl"] .quick-item span:last-child { direction: rtl; unicode-bidi: plaintext; text-align: right; }
+    .quick-icon { font-size: 1.1rem; flex-shrink: 0; margin-top: 1px; }
+    .hero-mini-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+    .mini-card {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: var(--white);
+      color: inherit;
+      transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+    .mini-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--navy); }
+    .mini-label { font-size: .74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .07em; }
+    [dir="rtl"] .mini-label { letter-spacing: 0; }
+    .mini-value { font-size: .94rem; font-weight: 700; color: var(--navy-deep); word-break: break-word; }
+    .hero-note { margin: 18px 0 0; color: var(--muted); font-size: .89rem; line-height: 1.7; }
+
+    /* ---------------- Section base ---------------- */
+    section { padding: 92px 0; position: relative; }
+    h2 { font-family: var(--font-display); font-size: clamp(2.1rem, 4vw, 3rem); font-weight: 700; line-height: 1.14; letter-spacing: -.01em; margin: 0; color: var(--ink); }
+    [dir="rtl"] h2 { letter-spacing: 0; line-height: 1.35; font-weight: 700; }
+    h3 { font-family: var(--font-display); font-weight: 700; font-size: 1.24rem; line-height: 1.25; letter-spacing: -.01em; margin: 0 0 10px; }
+    [dir="rtl"] h3 { letter-spacing: 0; line-height: 1.4; font-weight: 700; }
+    .section-label { display: inline-flex; align-items: center; gap: 10px; color: var(--navy-deep); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; font-size: .76rem; margin-bottom: 18px; }
+    [dir="rtl"] .section-label { letter-spacing: 0; }
+    .section-intro { color: var(--muted); margin: 16px 0 0; font-size: 1.08rem; max-width: 640px; }
+    .section-head { margin-bottom: 44px; padding-left: 26px; }
+    [dir="rtl"] .section-head { padding-left: 0; padding-right: 26px; }
+
+    /* ---------------- Mission ---------------- */
+    #mission { background: var(--paper); }
+    .mission-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .mission-card { border-radius: var(--radius-lg); padding: 30px 28px; border: 1px solid var(--line); background: var(--white); transition: transform .22s, box-shadow .22s, border-color .22s; }
+    .mission-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+    .mission-card .coord-tag { display: block; margin-bottom: 16px; }
+    .mission-card p { color: var(--muted); font-size: .98rem; margin: 0; line-height: 1.7; }
+
+    /* ---------------- Services ---------------- */
+    #services { background: var(--paper-dim); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .service-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 30px 32px; display: flex; gap: 22px; align-items: flex-start; transition: transform .2s, box-shadow .2s, border-color .2s; }
+    [dir="rtl"] .service-card { flex-direction: row-reverse; }
+    .service-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+    .service-card.feature { border-color: var(--green); background: linear-gradient(180deg, var(--white) 0%, var(--green-soft) 220%); }
+    .service-icon { width: 50px; height: 50px; flex-shrink: 0; display: grid; place-items: center; border-radius: var(--radius); font-size: 1.35rem; background: var(--paper-dim); border: 1px solid var(--line); }
+    .service-icon.sage { background: var(--green-soft); border-color: rgba(18,178,98,.25); }
+    .service-body { flex: 1; }
+    .service-body h3 { margin-bottom: 9px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .service-tag-new { font-family: var(--font-body); font-size: .68rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--green-deep); background: var(--green-soft); padding: 3px 9px; border-radius: 999px; }
+    .service-body ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: .95rem; display: flex; flex-direction: column; gap: 5px; }
+    [dir="rtl"] .service-body ul { padding-left: 0; padding-right: 18px; text-align: right; }
+
+    /* ---------------- Newcomers + global/online strip ---------------- */
+    #newcomers { background: var(--paper); }
+    .newcomers-wrap { display: grid; grid-template-columns: .95fr 1.05fr; gap: 38px; align-items: stretch; }
+    .newcomers-panel { background: var(--ink); border-radius: var(--radius-lg); padding: 38px; box-shadow: var(--shadow-lg); position: relative; overflow: hidden; color: var(--paper); }
+    .newcomers-panel .section-label { color: var(--gold); }
+    .newcomers-panel h2 { color: var(--paper); }
+    .newcomers-panel p { color: rgba(251,252,255,.78); margin: 16px 0 0; font-size: 1.04rem; }
+    .newcomers-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .newcomer-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: transform .2s, box-shadow .2s; }
+    .newcomer-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .newcomer-icon { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--radius-sm); margin-bottom: 15px; font-size: 1.2rem; background: var(--paper-dim); border: 1px solid var(--line); }
+    .newcomer-card h3 { font-size: 1.06rem; margin-bottom: 8px; }
+    .newcomer-card p { color: var(--muted); margin: 0; font-size: .93rem; line-height: 1.65; }
+    .newcomers-panel .btn.secondary { color: var(--paper); border-color: rgba(251,252,255,.35); }
+    .newcomers-panel .btn.secondary:hover { background: rgba(251,252,255,.1); }
+
+    .global-strip {
+      margin-top: 64px;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--white);
+    }
+    .global-strip-item { padding: 30px 28px; border-left: 1px solid var(--line); position: relative; }
+    .global-strip-item:first-child { border-left: none; }
+    [dir="rtl"] .global-strip-item { border-left: none; border-right: 1px solid var(--line); }
+    [dir="rtl"] .global-strip-item:first-child { border-right: none; }
+    .global-strip-item .coord-tag { display: block; margin-bottom: 10px; }
+    .global-strip-item h3 { font-size: 1.05rem; margin-bottom: 7px; }
+    .global-strip-item p { color: var(--muted); font-size: .92rem; margin: 0; line-height: 1.6; }
+
+    /* ---------------- Why ---------------- */
+    #programmes { background: var(--paper-dim); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .why-card { padding: 30px 28px; border-radius: var(--radius-lg); border: 1px solid var(--line); background: var(--white); }
+    .why-card .coord-tag { display: block; margin-bottom: 16px; }
+    .why-card p { color: var(--muted); font-size: .98rem; margin: 8px 0 0; line-height: 1.7; }
+
+    /* ---------------- CTA ---------------- */
+    #inscription { background: var(--paper); }
+    .cta-block { border-radius: var(--radius-lg); overflow: hidden; display: grid; grid-template-columns: 1.25fr .75fr; background: var(--ink); box-shadow: var(--shadow-lg); position: relative; }
+    .cta-block::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(251,252,255,.14) 1px, transparent 0);
+      background-size: 18px 18px;
+      pointer-events: none;
+    }
+    .cta-content { padding: 56px 50px; position: relative; z-index: 1; }
+    .cta-content h2 { color: var(--paper); margin-bottom: 16px; }
+    .cta-content p { color: rgba(251,252,255,.76); font-size: 1.06rem; margin: 0; }
+    .cta-side { padding: 56px 44px 56px 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; position: relative; z-index: 1; }
+    [dir="rtl"] .cta-side { padding: 56px 0 56px 44px; }
+
+    /* ---------------- Gallery : one photo per slide (carousel) ---------------- */
+    #gallery { background: var(--ink); }
+    #gallery .section-label { color: var(--gold); }
+    #gallery h2 { color: var(--paper); }
+    #gallery .section-intro { color: rgba(251,252,255,.62); }
+
+    .gallery-slider {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--ink-soft);
+      border: 1px solid rgba(251,252,255,.12);
+      box-shadow: 0 26px 70px rgba(0,0,0,.45);
+      touch-action: pan-y;
+      direction: ltr; /* the track always slides left-to-right, in every language */
+      outline: none;
+    }
+    .gallery-slider:focus-visible { box-shadow: 0 0 0 3px var(--gold), 0 26px 70px rgba(0,0,0,.45); }
+    .gallery-viewport { overflow: hidden; }
+    .gallery-track {
+      display: flex;
+      transition: transform .55s cubic-bezier(.4, 0, .2, 1);
+      will-change: transform;
+    }
+    .gallery-slide {
+      position: relative;
+      flex: 0 0 100%;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: var(--ink-soft);
+    }
+    /* the real photo (drop your own image in and it fills the whole slide) */
+    .gallery-slide img.slide-photo {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    /* coloured placeholder shown until a real photo is added */
+    .slide-placeholder { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .slide-placeholder > img { width: 26%; max-width: 210px; opacity: .10; filter: brightness(0) invert(1); pointer-events: none; user-select: none; }
+    .slide-color-overlay { position: absolute; inset: 0; }
+    .slide-placeholder-icon { position: absolute; font-size: clamp(2.4rem, 6vw, 4rem); opacity: .38; }
+    .gallery-slide:nth-child(1) .slide-color-overlay { background: linear-gradient(135deg, rgba(178,48,132,.6), rgba(2,49,153,.6)); }
+    .gallery-slide:nth-child(2) .slide-color-overlay { background: linear-gradient(135deg, rgba(18,178,98,.6), rgba(51,145,203,.45)); }
+    .gallery-slide:nth-child(3) .slide-color-overlay { background: linear-gradient(135deg, rgba(249,189,56,.55), rgba(178,48,132,.45)); }
+    .gallery-slide:nth-child(4) .slide-color-overlay { background: linear-gradient(135deg, rgba(51,145,203,.6), rgba(18,178,98,.45)); }
+    .gallery-slide:nth-child(5) .slide-color-overlay { background: linear-gradient(135deg, rgba(18,178,98,.55), rgba(249,189,56,.42)); }
+
+    .gallery-caption {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      z-index: 2;
+      padding: 88px 34px 26px;
+      background: linear-gradient(to top, rgba(0,0,0,.85) 0%, rgba(0,0,0,.35) 48%, transparent 100%);
+      color: var(--white);
+      direction: ltr;
+      text-align: left;
+    }
+    [dir="rtl"] .gallery-caption { direction: rtl; text-align: right; }
+    .gallery-caption span { display: block; }
+    .gallery-caption .caption-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.1rem, 2.3vw, 1.6rem); line-height: 1.25; }
+    [dir="rtl"] .gallery-caption .caption-title { line-height: 1.5; }
+    .gallery-caption .caption-sub { font-weight: 500; font-size: clamp(.84rem, 1.5vw, 1rem); opacity: .78; margin-top: 5px; }
+
+    .gallery-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      background: rgba(251,252,255,.93);
+      color: var(--ink);
+      border: none;
+      cursor: pointer;
+      z-index: 3;
+      box-shadow: 0 6px 20px rgba(0,0,0,.35);
+      transition: background .2s, transform .2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery-arrow:hover { background: #fff; transform: translateY(-50%) scale(1.07); }
+    .gallery-arrow:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+    .gallery-arrow svg { width: 20px; height: 20px; display: block; }
+    .gallery-arrow.prev { left: 18px; }
+    .gallery-arrow.next { right: 18px; }
+    /* in Persian the "next" arrow sits on the left, as readers expect */
+    [dir="rtl"] .gallery-arrow.prev { left: auto; right: 18px; }
+    [dir="rtl"] .gallery-arrow.next { right: auto; left: 18px; }
+    [dir="rtl"] .gallery-arrow svg { transform: scaleX(-1); }
+
+    .gallery-controls { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 20px; flex-wrap: wrap; }
+    .gallery-dots { display: flex; align-items: center; gap: 4px; }
+    .gallery-dot {
+      width: 30px; height: 30px;
+      display: grid; place-items: center;
+      background: none; border: none; padding: 0; cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .gallery-dot::before {
+      content: "";
+      width: 9px; height: 9px;
+      border-radius: 999px;
+      background: rgba(251,252,255,.3);
+      transition: background .25s, width .25s;
+    }
+    .gallery-dot.active::before { background: var(--gold); width: 24px; }
+    .gallery-dot:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; border-radius: 8px; }
+    .gallery-counter { font-size: .85rem; font-weight: 700; color: rgba(251,252,255,.5); direction: ltr; unicode-bidi: isolate; letter-spacing: .04em; }
+    .gallery-upload-note { margin-top: 18px; text-align: center; color: rgba(251,252,255,.4); font-size: .86rem; }
+    .gallery-upload-note a { color: rgba(251,252,255,.65); text-decoration: underline; }
+
+    /* ---------------- Events ---------------- */
+    #events { background: var(--paper-dim); }
+    .events-layout { display: grid; grid-template-columns: 1fr 340px; gap: 28px; align-items: start; }
+    .event-list { display: flex; flex-direction: column; gap: 16px; }
+    .event-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; display: grid; grid-template-columns: 68px minmax(0, 1fr) 132px; gap: 20px; align-items: center; transition: transform .2s, box-shadow .2s, border-color .2s; color: inherit; }
+    [dir="rtl"] .event-card { grid-template-columns: 68px minmax(0, 1fr) 132px; }
+    .event-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--line-strong); }
+    .event-date-box { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 64px; height: 64px; border-radius: var(--radius-sm); flex-shrink: 0; font-family: var(--font-display); font-weight: 700; line-height: 1; background: var(--paper-dim); border: 1px solid var(--line); color: var(--ink); }
+    .event-date-box.online { background: var(--green-soft); border-color: rgba(18,178,98,.3); color: var(--green-deep); }
+    .event-date-box.weekly { background: var(--gold-soft); border-color: rgba(249,189,56,.5); color: var(--navy-deep); gap: 2px; }
+    .event-date-box.jeunesse { background: var(--blue-soft); border-color: rgba(51,145,203,.35); color: var(--navy-deep); }
+    .event-weekday { font-family: var(--font-body); font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; line-height: 1.3; }
+    [dir="rtl"] .event-weekday { letter-spacing: 0; font-size: .68rem; text-transform: none; }
+    .event-day { font-size: 1.7rem; letter-spacing: -.03em; }
+    .event-month { font-size: .7rem; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; opacity: .7; margin-top: 2px; font-family: var(--font-body); }
+    [dir="rtl"] .event-day, [dir="rtl"] .event-month { letter-spacing: 0; }
+    .event-info h3 { font-size: 1.05rem; margin-bottom: 5px; }
+    .event-info p { color: var(--muted); font-size: .9rem; margin: 0; }
+    .event-meta { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; flex-shrink: 0; width: 118px; min-width: 118px; justify-self: center; padding: 0; }
+    [dir="rtl"] .event-meta { align-items: center; justify-self: center; padding: 0; }
+    .event-tag { padding: 5px 12px; border-radius: var(--radius-sm); font-size: .78rem; font-weight: 700; white-space: nowrap; border: 1px solid transparent; min-width: 76px; text-align: center; }
+    .event-tag.sport { background: var(--green-soft); color: var(--green-deep); }
+    .event-tag.culture { background: #f3e4d8; color: var(--navy-deep); }
+    .event-tag.langue { background: #efe6d4; color: var(--navy-deep); }
+    .event-tag.atelier { background: var(--paper-dim); color: var(--ink-soft); border-color: var(--line); }
+    .event-tag.jeunesse { background: var(--blue-soft); color: var(--navy-deep); }
+    .event-tag.online { background: var(--ink); color: var(--paper); }
+    .event-time { font-size: .8rem; color: var(--muted); font-weight: 600; white-space: normal; unicode-bidi: isolate; min-width: 108px; text-align: center; display: inline-block; line-height: 1.35; }
+    .events-sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .events-newsletter { background: var(--ink); border-radius: var(--radius-lg); padding: 30px 26px; color: var(--paper); box-shadow: var(--shadow-md); }
+    .events-newsletter img { width: 52px; filter: brightness(0) invert(1); opacity: .82; margin-bottom: 18px; }
+    .events-newsletter h3 { color: var(--paper); font-size: 1.12rem; margin-bottom: 9px; }
+    .events-newsletter p { color: rgba(251,252,255,.74); font-size: .9rem; margin: 0 0 20px; }
+    .events-newsletter .btn { width: 100%; background: var(--white); color: var(--navy-deep); box-shadow: none; font-size: .9rem; }
+    .events-newsletter .btn:hover { background: #f5f8ff; }
+    .events-calendar-note { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px; font-size: .9rem; color: var(--muted); }
+    .events-calendar-note strong { display: inline; color: var(--ink); font-weight: 700; margin-inline-end: .35em; font-family: var(--font-display); font-size: 1.02rem; }
+
+    /* ---------------- About ---------------- */
+    #about { background: var(--paper); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+    .about-text p { color: var(--muted); font-size: 1.06rem; margin: 0 0 16px; line-height: 1.75; }
+    .values { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+    .pill { padding: 7px 14px; border-radius: var(--radius-sm); background: var(--paper-dim); border: 1px solid var(--line); color: var(--ink-soft); font-weight: 700; font-size: .87rem; }
+    .about-visual { background: var(--paper-dim); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 36px; display: flex; flex-direction: column; gap: 16px; }
+    .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .stat-item { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 19px; }
+    .stat-num { font-family: var(--font-display); font-size: 2.1rem; font-weight: 700; letter-spacing: -.02em; line-height: 1; margin-bottom: 5px; color: var(--navy); }
+    [dir="rtl"] .stat-num { letter-spacing: 0; }
+    .stat-num.sage { color: var(--green-deep); }
+    .stat-num.ink { color: var(--ink); }
+    .stat-num.gold { color: var(--navy-deep); }
+    .stat-label { font-size: .86rem; color: var(--muted); font-weight: 600; }
+    .about-quote { background: var(--gold-soft); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 22px 22px 46px; font-style: normal; font-weight: 600; color: var(--ink-soft); font-size: 1rem; position: relative; font-family: var(--font-display); }
+    [dir="rtl"] .about-quote { padding: 22px 46px 22px 22px; }
+    .about-quote::before { content: '"'; position: absolute; top: 4px; left: 16px; font-size: 2.6rem; color: var(--gold-deep); font-style: normal; font-family: var(--font-display); font-weight: 700; line-height: 1; }
+    [dir="rtl"] .about-quote::before { left: auto; right: 16px; content: '«'; }
+    .about-quote p { margin: 0; }
+
+    /* ---------------- Contact ---------------- */
+    #contact { background: var(--paper-dim); border-top: 1px solid var(--line); }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .contact-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; display: flex; flex-direction: column; gap: 6px; }
+    .contact-icon { font-size: 1.5rem; margin-bottom: 5px; }
+    .contact-label { font-weight: 700; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    [dir="rtl"] .contact-label { letter-spacing: 0; }
+    .contact-value { font-weight: 700; font-size: 1.05rem; color: var(--navy-deep); font-family: var(--font-display); }
+    .contact-value a { color: inherit; }
+    .contact-value a:hover { text-decoration: underline; }
+    .contact-address { color: var(--ink); font-weight: 600; font-family: var(--font-body); font-size: .98rem; }
+
+    footer { padding: 30px 0; border-top: 1px solid var(--line); background: var(--paper); }
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-brand { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; color: var(--ink); letter-spacing: -.01em; }
+    [dir="rtl"] .footer-brand { letter-spacing: 0; }
+    .footer-brand img { width: 30px; height: 30px; object-fit: contain; }
+    .footer-links { display: flex; gap: 20px; font-size: .9rem; color: var(--muted); flex-wrap: wrap; }
+    .footer-links a:hover { color: var(--navy); }
+    .footer-copy { font-size: .88rem; color: var(--muted); }
+
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease, transform .55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .site-photo-header::before {
+        animation: none;
+        opacity: .91;
+        background-position: 0% 50%, 8% 28%, 30% 7%, 50% 91%, 68% 8%, 93% 43%;
+      }
+    }
+
+    /* =========================================================
+       RESPONSIVE — large tablet ▸ tablet ▸ phone ▸ small phone
+       ========================================================= */
+
+    /* --- large tablet / small laptop --- */
+    @media (max-width: 1100px) {
+      .container { width: min(1180px, calc(100% - 40px)); }
+      .hero { padding: 72px 0 64px; }
+      .hero-grid { gap: 40px; }
+      .service-grid { gap: 16px; }
+    }
+
+    @media (max-width: 1040px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .why-grid, .mission-cards, .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .why-grid > :last-child, .mission-cards > :last-child, .contact-grid > :last-child { grid-column: 1 / -1; }
+      .gallery-arrow { width: 46px; height: 46px; }
+    }
+
+    /* --- tablet --- */
+    @media (max-width: 960px) {
+      section { padding: 76px 0; }
+      .nav-right > .btn { display: none; }
+      .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero { padding: 56px 0 48px; }
+      .hero-desc { max-width: none; }
+      .mission-cards, .why-grid, .contact-grid { grid-template-columns: 1fr; }
+      .why-grid > :last-child, .mission-cards > :last-child, .contact-grid > :last-child { grid-column: auto; }
+      .service-grid { grid-template-columns: 1fr; }
+      .newcomers-wrap { grid-template-columns: 1fr; }
+      .newcomers-list { grid-template-columns: 1fr; }
+      .global-strip { grid-template-columns: 1fr; }
+      .global-strip-item { border-left: none; border-top: 1px solid var(--line); }
+      [dir="rtl"] .global-strip-item { border-right: none; border-top: 1px solid var(--line); }
+      .global-strip-item:first-child { border-top: none; }
+      .cta-block { grid-template-columns: 1fr; }
+      .cta-side { padding: 0 40px 44px; flex-direction: row; flex-wrap: wrap; }
+      [dir="rtl"] .cta-side { padding: 0 40px 44px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .events-layout { grid-template-columns: 1fr; }
+      .event-card { grid-template-columns: 68px minmax(0, 1fr); }
+      [dir="rtl"] .event-card { grid-template-columns: 68px minmax(0, 1fr); }
+      .event-meta { display: none; }
+      .section-head { padding-left: 0; }
+      [dir="rtl"] .section-head { padding-right: 0; }
+      .gallery-caption { padding: 70px 26px 22px; }
+    }
+
+    /* --- phone --- */
+    @media (max-width: 700px) {
+      :root { --nav-h: 66px; }
+      .container { width: calc(100% - 32px); }
+      section { padding: 58px 0; }
+      h1 { font-size: clamp(2rem, 8.5vw, 2.4rem); }
+      h2 { font-size: clamp(1.6rem, 6.6vw, 1.95rem); }
+      .section-intro { font-size: 1rem; }
+      .section-head { margin-bottom: 32px; }
+      .brand { font-size: 1.25rem; }
+      .brand img { width: 38px; height: 38px; }
+      .lang-btn { padding: 7px 8px; font-size: .78rem; }
+      .globe-badge { font-size: .78rem; margin-bottom: 18px; }
+      .hero { padding: 40px 0 40px; }
+      .hero-card { padding: 26px 20px; }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions .btn { width: 100%; }
+      .hero-mini-grid { grid-template-columns: 1fr; }
+
+      /* gallery slider on phones: taller frame so photos stay big */
+      .gallery-slide { aspect-ratio: 4 / 3; }
+      .gallery-arrow { width: 42px; height: 42px; }
+      .gallery-arrow svg { width: 17px; height: 17px; }
+      .gallery-arrow.prev { left: 10px; }
+      .gallery-arrow.next { right: 10px; }
+      [dir="rtl"] .gallery-arrow.prev { left: auto; right: 10px; }
+      [dir="rtl"] .gallery-arrow.next { right: auto; left: 10px; }
+      .gallery-caption { padding: 58px 18px 18px; }
+      .gallery-controls { margin-top: 16px; gap: 10px; }
+
+      .service-card { flex-direction: column; gap: 16px; padding: 26px 22px; }
+      [dir="rtl"] .service-card { flex-direction: column; }
+      .why-card, .mission-card { padding: 26px 22px; }
+      .newcomers-panel { padding: 28px 22px; }
+      .cta-content { padding: 34px 24px; }
+      .cta-side { padding: 0 24px 32px; flex-direction: column; }
+      [dir="rtl"] .cta-side { padding: 0 24px 32px; }
+      .cta-side .btn { width: 100%; }
+      .about-visual { padding: 24px 20px; }
+      .stat-row { grid-template-columns: 1fr 1fr; }
+      .events-newsletter { padding: 26px 22px; }
+      .contact-card { padding: 22px 22px; }
+      .contact-value { font-size: 1rem; overflow-wrap: anywhere; }
+      .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
+    }
+
+    /* --- small phone --- */
+    @media (max-width: 400px) {
+      .container { width: calc(100% - 24px); }
+      h1 { font-size: 1.85rem; }
+      h2 { font-size: 1.45rem; }
+      .brand span { font-size: 1.1rem; }
+      .stat-row { grid-template-columns: 1fr; }
+      .gallery-caption .caption-title { font-size: 1rem; }
+      .gallery-caption .caption-sub { font-size: .8rem; }
+      .event-card { padding: 18px 16px; gap: 14px; }
+      .quick-item { font-size: .88rem; padding: 12px 13px; }
+    }
+  
+/* =========================================================
+   FITMONDE 2026 — PROFESSIONAL VISUAL SYSTEM
+   Preserves the original information architecture while
+   elevating typography, hierarchy, surfaces and interactions.
+   ========================================================= */
+:root {
+  --navy: #12399b;
+  --navy-deep: #071d4e;
+  --blue: #3b93cf;
+  --blue-soft: #eaf5fc;
+  --green: #18aa65;
+  --green-deep: #087a45;
+  --green-soft: #e8f8f0;
+  --magenta: #b52f85;
+  --magenta-soft: #faebf5;
+  --gold: #f5bf3f;
+  --gold-deep: #ae7600;
+  --gold-soft: #fff7df;
+  --paper: #f8faff;
+  --paper-dim: #f0f4fb;
+  --ink: #101b36;
+  --ink-soft: #273657;
+  --muted: #61708b;
+  --line: #dfe6f2;
+  --line-strong: #cbd6e8;
+  --white: #ffffff;
+  --radius-sm: 12px;
+  --radius: 18px;
+  --radius-lg: 30px;
+  --shadow-sm: 0 6px 22px rgba(7,29,78,.07);
+  --shadow-md: 0 18px 48px rgba(7,29,78,.11);
+  --shadow-lg: 0 30px 80px rgba(7,29,78,.16);
+  --font-display: 'Manrope', 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --nav-h: 82px;
+}
+[lang="fa"] {
+  --font-display: 'Vazirmatn', sans-serif;
+  --font-body: 'Vazirmatn', sans-serif;
+}
+body {
+  background:
+    radial-gradient(circle at 8% 2%, rgba(59,147,207,.06), transparent 28rem),
+    var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+}
+[dir="rtl"] body { line-height: 1.95; }
+.container { width: min(1240px, calc(100% - 64px)); }
+
+/* Header */
+.topbar {
+  background: rgba(248,250,255,.84);
+  border-bottom: 1px solid rgba(203,214,232,.75);
+  box-shadow: none;
+}
+.topbar.scrolled {
+  background: rgba(255,255,255,.92);
+  box-shadow: 0 12px 34px rgba(7,29,78,.08);
+}
+.nav { height: var(--nav-h); }
+.brand { gap: 12px; font-size: 1.34rem; letter-spacing: -.035em; }
+.brand img {
+  width: 48px; height: 48px; padding: 5px;
+  background: #fff;
+  border: 1px solid rgba(203,214,232,.8);
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(7,29,78,.08);
+}
+.nav-links { gap: 4px; font-size: .9rem; }
+.nav-links a { padding: 10px 14px; border-radius: 10px; }
+.nav-links a:hover { background: #fff; color: var(--navy); box-shadow: 0 5px 16px rgba(7,29,78,.07); }
+.lang-switcher { background: rgba(255,255,255,.7); padding: 4px; border-radius: 12px; }
+.lang-btn { border-radius: 8px; padding: 6px 10px; }
+.lang-btn.active { background: var(--navy-deep); color: #fff; box-shadow: 0 4px 10px rgba(7,29,78,.18); }
+.btn {
+  border-radius: 12px;
+  padding: 13px 23px;
+  min-height: 48px;
+  background: linear-gradient(135deg, var(--navy), #2856c5);
+  box-shadow: 0 10px 24px rgba(18,57,155,.22);
+}
+.btn:hover { background: linear-gradient(135deg, var(--navy-deep), var(--navy)); box-shadow: 0 15px 34px rgba(18,57,155,.28); }
+.btn.secondary { background: rgba(255,255,255,.64); border-color: var(--line-strong); }
+.btn.secondary:hover { background: #fff; border-color: var(--navy); color: var(--navy); }
+
+/* Hero */
+.hero {
+  padding: 108px 0 98px;
+  background:
+    radial-gradient(circle at 76% 18%, rgba(181,47,133,.11), transparent 22rem),
+    radial-gradient(circle at 88% 78%, rgba(24,170,101,.11), transparent 20rem),
+    linear-gradient(180deg, #fbfdff 0%, #f5f8ff 100%);
+  border-bottom: 1px solid rgba(203,214,232,.7);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 520px; height: 520px;
+  right: -260px; top: -230px;
+  border-radius: 50%;
+  border: 1px solid rgba(18,57,155,.10);
+  box-shadow: 0 0 0 42px rgba(18,57,155,.025), 0 0 0 88px rgba(18,57,155,.018);
+}
+[dir="rtl"] .hero::before { right: auto; left: -260px; }
+.hero-grid { grid-template-columns: 1.08fr .92fr; gap: 76px; }
+.globe-badge {
+  margin-bottom: 28px;
+  padding: 9px 15px;
+  background: rgba(255,255,255,.82);
+  color: var(--green-deep);
+  border-color: rgba(24,170,101,.24);
+  box-shadow: 0 8px 22px rgba(7,29,78,.06);
+  backdrop-filter: blur(8px);
+}
+.globe-badge-icon {
+  width: 24px; height: 24px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--green-soft); font-size: .84rem;
+}
+h1 {
+  max-width: 760px;
+  font-size: clamp(3rem, 5.6vw, 5rem);
+  line-height: 1.04;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+[dir="rtl"] h1 { line-height: 1.35; font-weight: 800; }
+h1 em { position: relative; color: var(--magenta); }
+h1 em::after {
+  content: "";
+  position: absolute;
+  left: 2%; right: 2%; bottom: .05em;
+  height: .12em;
+  border-radius: 99px;
+  background: rgba(181,47,133,.22);
+  z-index: -1;
+}
+h1 .accent-sage { color: var(--green-deep); }
+.hero-desc { max-width: 650px; margin-top: 28px; color: #53627e; font-size: 1.12rem; line-height: 1.82; }
+.hero-actions { margin-top: 38px; gap: 14px; }
+.hero-card {
+  position: relative;
+  padding: 34px;
+  border: 1px solid rgba(203,214,232,.82);
+  background: rgba(255,255,255,.88);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 30px 80px rgba(7,29,78,.17);
+  overflow: hidden;
+}
+.hero-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 6px;
+  background: linear-gradient(180deg, var(--magenta), var(--gold), var(--green), var(--blue), var(--navy));
+}
+[dir="rtl"] .hero-card::before { left: auto; right: 0; }
+.hero-card::after {
+  content: "";
+  position: absolute;
+  width: 180px; height: 180px;
+  right: -85px; top: -100px;
+  border-radius: 50%;
+  background: rgba(59,147,207,.08);
+}
+[dir="rtl"] .hero-card::after { right: auto; left: -85px; }
+.hero-card-head, .quick-list, .hero-mini-grid, .hero-note { position: relative; z-index: 1; }
+.hero-kicker {
+  background: var(--blue-soft); color: var(--navy); border-color: rgba(59,147,207,.23);
+  letter-spacing: .09em; font-size: .72rem;
+}
+.hero-card-title { font-size: 1.45rem; line-height: 1.35; }
+.quick-list { gap: 11px; }
+.quick-item {
+  align-items: center;
+  padding: 15px 16px;
+  background: #f8faff;
+  border-color: #e5ebf5;
+  border-radius: 15px;
+  transition: transform .2s ease, border-color .2s ease, background .2s ease;
+}
+.quick-item:hover { transform: translateX(4px); border-color: var(--line-strong); background: #fff; }
+[dir="rtl"] .quick-item:hover { transform: translateX(-4px); }
+.quick-icon {
+  width: 38px; height: 38px; display: grid; place-items: center;
+  border-radius: 11px;
+  background: #fff;
+  border: 1px solid var(--line);
+  color: var(--navy);
+  box-shadow: 0 5px 14px rgba(7,29,78,.06);
+}
+.quick-icon svg { width: 19px; height: 19px; }
+.hero-mini-grid { gap: 10px; }
+.mini-card {
+  padding: 15px 16px;
+  background: rgba(255,255,255,.85);
+  border-color: #e1e8f3;
+  border-radius: 14px;
+}
+.mini-card:hover { border-color: var(--blue); box-shadow: 0 12px 25px rgba(7,29,78,.08); }
+.mini-label { color: #75819a; font-size: .68rem; }
+.mini-value { color: var(--navy-deep); }
+
+/* Section rhythm and headings */
+section { padding: 104px 0; }
+h2 { font-size: clamp(2.25rem, 4vw, 3.35rem); line-height: 1.12; letter-spacing: -.045em; text-wrap: balance; }
+[dir="rtl"] h2 { line-height: 1.45; }
+h3 { letter-spacing: -.025em; }
+.section-head { margin-bottom: 52px; padding-left: 0; max-width: 820px; }
+[dir="rtl"] .section-head { padding-right: 0; }
+.section-label {
+  position: relative;
+  gap: 12px;
+  margin-bottom: 19px;
+  color: var(--navy);
+  font-size: .72rem;
+  letter-spacing: .14em;
+}
+.waypoint { width: 28px; height: 28px; }
+.waypoint::before {
+  width: 8px; height: 8px;
+  background: var(--magenta);
+  border: 5px solid var(--magenta-soft);
+  box-shadow: 0 0 0 1px rgba(181,47,133,.25);
+}
+.waypoint::after {
+  content: ""; width: 12px; height: 1px; background: rgba(181,47,133,.38);
+}
+.section-intro { margin-top: 18px; color: #65728a; font-size: 1.06rem; line-height: 1.82; }
+
+/* Event section */
+#events { background: linear-gradient(180deg, #f2f6fc 0%, #edf3fb 100%); }
+.events-layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 34px; }
+.event-list { gap: 14px; }
+.event-card {
+  padding: 24px 25px;
+  grid-template-columns: 72px minmax(0,1fr) 138px;
+  border-color: rgba(203,214,232,.78);
+  border-radius: 19px;
+  box-shadow: 0 5px 18px rgba(7,29,78,.035);
+}
+.event-card:hover { transform: translateY(-4px); border-color: rgba(18,57,155,.28); box-shadow: 0 20px 42px rgba(7,29,78,.10); }
+.event-date-box { width: 68px; height: 68px; border-radius: 16px; background: #f4f7fc; }
+.event-info h3 { font-size: 1.08rem; }
+.event-info p { line-height: 1.6; }
+.event-tag { border-radius: 999px; padding: 6px 13px; }
+.events-newsletter {
+  position: relative; overflow: hidden;
+  padding: 32px 28px;
+  background: linear-gradient(145deg, var(--navy-deep), #123c9b);
+  border: 1px solid rgba(255,255,255,.12);
+  box-shadow: 0 22px 50px rgba(7,29,78,.20);
+}
+.events-newsletter::after {
+  content: ""; position: absolute; width: 140px; height: 140px; right: -70px; bottom: -80px;
+  border-radius: 50%; background: rgba(255,255,255,.07);
+}
+.events-newsletter img { width: 58px; padding: 7px; background: rgba(255,255,255,.95); border-radius: 15px; filter: none; opacity: 1; }
+.events-newsletter .btn { position: relative; z-index: 1; }
+.events-calendar-note { border-radius: 18px; padding: 24px; box-shadow: var(--shadow-sm); }
+
+/* Gallery */
+#gallery {
+  background:
+    radial-gradient(circle at 12% 20%, rgba(181,47,133,.18), transparent 25rem),
+    radial-gradient(circle at 85% 75%, rgba(24,170,101,.13), transparent 26rem),
+    #07172f;
+}
+#gallery .section-label { color: #ffd66f; }
+#gallery .waypoint::before { background: var(--gold); border-color: rgba(245,191,63,.16); box-shadow: 0 0 0 1px rgba(245,191,63,.35); }
+#gallery .waypoint::after { background: rgba(245,191,63,.45); }
+.gallery-slider { border-radius: 32px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 35px 90px rgba(0,0,0,.50); }
+.gallery-slide { aspect-ratio: 17 / 9; }
+.gallery-caption { padding: 120px 40px 32px; }
+.gallery-caption .caption-title { font-size: clamp(1.3rem, 2.4vw, 1.85rem); }
+.gallery-arrow { width: 54px; height: 54px; background: rgba(255,255,255,.90); backdrop-filter: blur(8px); }
+.gallery-upload-note { color: rgba(255,255,255,.50); }
+
+/* CTA */
+#inscription { background: #f8faff; }
+.cta-block {
+  grid-template-columns: 1.2fr .8fr;
+  background:
+    radial-gradient(circle at 15% 0%, rgba(59,147,207,.25), transparent 18rem),
+    linear-gradient(135deg, #071d4e 0%, #12399b 68%, #1552bb 100%);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 32px;
+  box-shadow: 0 30px 70px rgba(7,29,78,.25);
+}
+.cta-block::before { background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.12) 1px, transparent 0); background-size: 22px 22px; }
+.cta-content { padding: 64px 58px; }
+.cta-side { padding: 64px 52px 64px 0; }
+[dir="rtl"] .cta-side { padding: 64px 0 64px 52px; }
+.btn.white { border: 1px solid rgba(255,255,255,.7); }
+
+/* Services */
+#services { background: #f2f6fc; }
+/* Let the Persian service introduction use the full content width instead of
+   inheriting the shorter generic intro width. */
+#services .section-head,
+#services .section-intro { max-width: none; }
+.service-grid { gap: 22px; }
+.service-card {
+  min-height: 250px;
+  padding: 34px;
+  gap: 22px;
+  border-radius: 24px;
+  border-color: rgba(203,214,232,.78);
+  box-shadow: 0 7px 24px rgba(7,29,78,.035);
+  position: relative; overflow: hidden;
+}
+.service-card::after {
+  content: ""; position: absolute; width: 120px; height: 120px; right: -72px; bottom: -72px;
+  border-radius: 50%; background: rgba(59,147,207,.06); transition: transform .3s ease;
+}
+[dir="rtl"] .service-card::after { right: auto; left: -72px; }
+.service-card:hover { transform: translateY(-6px); border-color: rgba(18,57,155,.24); box-shadow: 0 24px 50px rgba(7,29,78,.10); }
+.service-card:hover::after { transform: scale(1.35); }
+.service-card.feature { border-color: rgba(24,170,101,.42); background: linear-gradient(145deg, #fff 0%, #f1fcf6 100%); }
+.service-icon {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: #f3f6fc;
+  color: var(--navy);
+  box-shadow: inset 0 0 0 1px rgba(203,214,232,.75);
+}
+.service-icon svg { width: 26px; height: 26px; }
+.service-icon.sage { color: var(--green-deep); }
+.service-body h3 { font-size: 1.21rem; }
+.service-body ul { gap: 8px; line-height: 1.62; }
+.service-body li::marker { color: var(--green); }
+.service-tag-new { padding: 5px 10px; border: 1px solid rgba(24,170,101,.18); }
+
+/* Why */
+#programmes { background: #fff; }
+/* Keep the introductory sentence on one natural line on wide screens. */
+#programmes .section-head { max-width: none; }
+#programmes .section-intro { max-width: none; }
+/* On wide desktop screens, keep these two short introductory statements on
+   one continuous line. Smaller screens return to normal responsive wrapping. */
+@media (min-width: 1180px) {
+  [lang="fa"] #services .section-intro,
+  [lang="fa"] #programmes .section-intro { white-space: nowrap; }
+}
+.why-grid { gap: 22px; counter-reset: why; }
+.why-card {
+  counter-increment: why;
+  position: relative;
+  min-height: 260px;
+  padding: 34px 30px;
+  border-radius: 24px;
+  border-color: rgba(203,214,232,.8);
+  box-shadow: 0 7px 24px rgba(7,29,78,.035);
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.why-card::before {
+  content: "0" counter(why);
+  position: absolute; right: 24px; top: 18px;
+  font-family: var(--font-display); font-size: 3.4rem; font-weight: 800;
+  line-height: 1; color: rgba(18,57,155,.055);
+}
+[dir="rtl"] .why-card::before { right: auto; left: 24px; }
+.why-card::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 5px; background: linear-gradient(90deg, var(--navy), var(--blue), var(--green)); transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+[dir="rtl"] .why-card::after { transform-origin: right; }
+.why-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(18,57,155,.22); }
+.why-card:hover::after { transform: scaleX(1); }
+.why-card .coord-tag { color: var(--magenta); }
+
+/* About */
+#about { background: linear-gradient(180deg, #f7f9fd 0%, #f1f5fb 100%); }
+.about-grid { gap: 74px; }
+.about-text p { font-size: 1.04rem; line-height: 1.9; }
+.values { gap: 10px; }
+.pill { background: rgba(255,255,255,.78); border-color: var(--line-strong); padding: 8px 15px; box-shadow: 0 5px 14px rgba(7,29,78,.04); }
+.about-visual {
+  position: relative;
+  padding: 30px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.82);
+  border-color: rgba(203,214,232,.82);
+  box-shadow: 0 28px 65px rgba(7,29,78,.12);
+  overflow: hidden;
+}
+.about-visual::before { content: ""; position: absolute; width: 190px; height: 190px; border-radius: 50%; right: -100px; top: -100px; background: rgba(181,47,133,.07); }
+[dir="rtl"] .about-visual::before { right: auto; left: -100px; }
+.stat-row, .about-quote { position: relative; z-index: 1; }
+.stat-item { padding: 22px; border-radius: 17px; box-shadow: 0 5px 16px rgba(7,29,78,.035); }
+.stat-num { font-size: 2.35rem; }
+.about-quote { background: linear-gradient(135deg, #fff8e5, #fffdf7); border-color: rgba(245,191,63,.35); padding-top: 25px; padding-bottom: 25px; }
+
+/* Contact */
+#contact { background: #fff; }
+.contact-grid { gap: 20px; }
+.contact-card {
+  position: relative;
+  padding: 30px;
+  border-radius: 22px;
+  border-color: rgba(203,214,232,.8);
+  box-shadow: 0 7px 24px rgba(7,29,78,.04);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.contact-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: rgba(18,57,155,.22); }
+.contact-icon {
+  width: 48px; height: 48px; display: grid; place-items: center;
+  border-radius: 14px; margin-bottom: 10px;
+  background: var(--blue-soft); color: var(--navy);
+  border: 1px solid rgba(59,147,207,.2);
+}
+.contact-icon svg { width: 22px; height: 22px; }
+.contact-label { font-size: .72rem; color: #7a879e; }
+.contact-value { font-size: 1.03rem; }
+
+/* Footer */
+footer { padding: 34px 0; background: #07172f; border-top: none; }
+.footer-brand, .footer-links, .footer-copy { color: rgba(255,255,255,.72); }
+.footer-brand { color: #fff; }
+.footer-brand img { background: #fff; border-radius: 9px; padding: 3px; }
+.footer-links a:hover { color: #fff; }
+
+/* Mobile menu */
+.mobile-menu { background: rgba(248,250,255,.98); }
+.mobile-menu a { background: #fff; box-shadow: 0 4px 14px rgba(7,29,78,.04); }
+
+/* RTL refinements */
+[dir="rtl"] .hero-desc,
+[dir="rtl"] .section-intro,
+[dir="rtl"] .event-info,
+[dir="rtl"] .service-body,
+[dir="rtl"] .why-card,
+[dir="rtl"] .about-text,
+[dir="rtl"] .contact-card { text-align: right; }
+[dir="rtl"] .hero-actions { justify-content: flex-start; }
+[dir="rtl"] .service-card { flex-direction: row; }
+[dir="rtl"] .service-body ul { padding-right: 20px; }
+[dir="rtl"] .force-ltr { direction: ltr; text-align: left; }
+
+/* Motion */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s cubic-bezier(.2,.7,.2,1), transform .7s cubic-bezier(.2,.7,.2,1); }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .container { width: min(1240px, calc(100% - 44px)); }
+  .hero-grid { gap: 46px; }
+  .events-layout { grid-template-columns: 1fr 330px; }
+}
+@media (max-width: 1040px) {
+  .why-grid, .contact-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 960px) {
+  section { padding: 84px 0; }
+  .site-photo-header { height: 50vw; }
+  .hero { padding: 72px 0 68px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-card { max-width: 720px; }
+  .events-layout { grid-template-columns: 1fr; }
+  .why-grid, .contact-grid { grid-template-columns: 1fr; }
+  .cta-content { padding: 52px 42px; }
+  .cta-side, [dir="rtl"] .cta-side { padding: 0 42px 46px; }
+  [dir="rtl"] .service-card { flex-direction: row; }
+}
+@media (max-width: 700px) {
+  :root { --nav-h: 68px; }
+  .container { width: calc(100% - 32px); }
+  section { padding: 68px 0; }
+  .site-photo-header { height: 56.25vw; }
+  .site-photo-header img { object-position: center; }
+  .hero { padding: 54px 0 48px; }
+  h1 { font-size: clamp(2.25rem, 10vw, 3.15rem); letter-spacing: -.045em; }
+  h2 { font-size: clamp(1.85rem, 7vw, 2.4rem); }
+  .hero-card { padding: 28px 22px 25px; border-radius: 24px; }
+  .hero-card::before { width: 5px; }
+  .hero-actions { gap: 10px; }
+  .section-head { margin-bottom: 36px; }
+  .event-card { padding: 19px 17px; grid-template-columns: 62px minmax(0,1fr); gap: 15px; }
+  .event-date-box { width: 60px; height: 60px; }
+  .gallery-slider { border-radius: 22px; }
+  .gallery-slide { aspect-ratio: 4 / 3; }
+  .gallery-caption { padding: 70px 20px 20px; }
+  .service-card, [dir="rtl"] .service-card { flex-direction: column; min-height: auto; padding: 28px 24px; }
+  .why-card { min-height: auto; padding: 30px 25px; }
+  .cta-content { padding: 40px 26px; }
+  .cta-side, [dir="rtl"] .cta-side { padding: 0 26px 32px; }
+  .about-visual { padding: 22px; }
+  .contact-card { padding: 25px; }
+}
+@media (max-width: 400px) {
+  .container { width: calc(100% - 24px); }
+  .hero-card { padding: 24px 18px; }
+  .quick-item { padding: 13px; }
+  .quick-icon { width: 34px; height: 34px; }
+}
+
+
+/* =========================================================
+   BELOW-GALLERY STORY SYSTEM — stronger visual rhythm
+   Each section gets a distinct visual role while preserving
+   the existing content, translations and responsive structure.
+   ========================================================= */
+
+/* 1) Registration: bright transition card after the dark gallery */
+#inscription {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 9% 35%, rgba(245,191,63,.20), transparent 19rem),
+    radial-gradient(circle at 92% 70%, rgba(181,47,133,.12), transparent 22rem),
+    linear-gradient(180deg, #fffaf0 0%, #f8faff 82%);
+}
+#inscription::before {
+  content: "";
+  position: absolute;
+  width: 310px; height: 310px;
+  border-radius: 50%;
+  border: 1px solid rgba(174,118,0,.12);
+  left: -170px; bottom: -190px;
+  box-shadow: 0 0 0 38px rgba(245,191,63,.035), 0 0 0 76px rgba(245,191,63,.018);
+}
+#inscription .cta-block {
+  isolation: isolate;
+  background:
+    linear-gradient(110deg, rgba(7,29,78,.97) 0 56%, rgba(18,57,155,.96) 56% 100%);
+}
+#inscription .cta-block::after {
+  content: "";
+  position: absolute;
+  width: 190px; height: 190px;
+  border-radius: 50%;
+  right: 8%; top: -118px;
+  background: rgba(245,191,63,.22);
+  border: 1px solid rgba(255,255,255,.12);
+  z-index: 0;
+}
+#inscription .cta-content { border-right: 1px solid rgba(255,255,255,.10); }
+[dir="rtl"] #inscription .cta-content { border-right: 0; border-left: 1px solid rgba(255,255,255,.10); }
+#inscription .cta-content h2 { max-width: 620px; }
+#inscription .cta-side .btn.white:first-child { background: var(--gold); color: var(--navy-deep); border-color: var(--gold); }
+#inscription .cta-side .btn.white:first-child:hover { background: #ffd66f; }
+
+/* 2) Services: an editorial bento layout with one clear flagship programme */
+#services {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(59,147,207,.18), transparent 25rem),
+    radial-gradient(circle at 6% 92%, rgba(181,47,133,.10), transparent 24rem),
+    linear-gradient(180deg, #edf5ff 0%, #f8fbff 100%);
+}
+#services::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(18,57,155,.026) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18,57,155,.026) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,.68), transparent 82%);
+}
+#services::after {
+  content: "";
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  border-radius: 50%;
+  inset-inline-end: -230px;
+  bottom: 80px;
+  border: 1px solid rgba(18,57,155,.11);
+  box-shadow: 0 0 0 48px rgba(18,57,155,.025), 0 0 0 98px rgba(18,57,155,.016);
+  pointer-events: none;
+}
+#services .container { position: relative; z-index: 1; }
+#services .section-head { max-width: 940px; margin-bottom: 52px; }
+#services .service-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+#services .service-card {
+  --service-accent: var(--blue);
+  --service-tint: rgba(59,147,207,.15);
+  min-height: 310px;
+  padding: 38px;
+  display: flex;
+  flex-direction: column !important;
+  align-items: flex-start;
+  gap: 28px;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgba(189,203,225,.78);
+  border-radius: 30px;
+  background: rgba(255,255,255,.91);
+  box-shadow: 0 18px 46px rgba(7,29,78,.075), inset 0 1px 0 rgba(255,255,255,.92);
+  transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s ease, border-color .3s ease;
+}
+#services .service-card:nth-child(1) { grid-column: span 7; --service-accent: #63dda2; --service-tint: rgba(24,170,101,.24); background: linear-gradient(145deg, #071d4e 0%, #103c89 64%, #1765a6 100%); border-color: rgba(255,255,255,.13); color: #fff; }
+#services .service-card:nth-child(2) { grid-column: span 5; --service-accent: var(--blue); --service-tint: rgba(59,147,207,.20); }
+#services .service-card:nth-child(3) { grid-column: span 5; --service-accent: var(--magenta); --service-tint: rgba(181,47,133,.18); }
+#services .service-card:nth-child(4) { grid-column: span 7; --service-accent: var(--gold-deep); --service-tint: rgba(245,191,63,.24); }
+#services .service-card::before {
+  content: "0";
+  position: absolute;
+  z-index: -1;
+  inset-inline-end: 24px;
+  top: 14px;
+  font-family: var(--font-display);
+  font-size: 7.8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--service-tint);
+  letter-spacing: -.08em;
+}
+#services .service-card:nth-child(1)::before { content: "01"; color: rgba(255,255,255,.085); }
+#services .service-card:nth-child(2)::before { content: "02"; }
+#services .service-card:nth-child(3)::before { content: "03"; }
+#services .service-card:nth-child(4)::before { content: "04"; }
+#services .service-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 190px;
+  height: 190px;
+  inset-inline-end: -92px;
+  bottom: -104px;
+  border-radius: 50%;
+  background: var(--service-tint);
+  opacity: 1;
+  filter: blur(2px);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1);
+}
+#services .service-card:hover { transform: translateY(-8px); border-color: color-mix(in srgb, var(--service-accent) 46%, transparent); box-shadow: 0 30px 68px rgba(7,29,78,.14), inset 0 1px 0 rgba(255,255,255,.94); }
+#services .service-card:hover::after { transform: scale(1.28); }
+#services .service-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0;
+  border: 0;
+  border-radius: 20px;
+  color: var(--service-accent);
+  background: color-mix(in srgb, var(--service-accent) 13%, white);
+  box-shadow: 0 12px 26px rgba(7,29,78,.09), inset 0 0 0 1px rgba(255,255,255,.72);
+}
+#services .service-card:nth-child(1) .service-icon {
+  color: #fff;
+  background: rgba(255,255,255,.13);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.20), 0 14px 30px rgba(0,0,0,.14);
+  backdrop-filter: blur(10px);
+}
+#services .service-icon svg { width: 29px; height: 29px; }
+#services .service-body { width: 100%; position: relative; z-index: 1; }
+#services .service-body h3 { max-width: 82%; margin-bottom: 18px; font-size: 1.34rem; line-height: 1.35; color: var(--ink); }
+#services .service-card:nth-child(1) .service-body h3 { color: #fff; font-size: 1.5rem; }
+#services .service-body ul { list-style: none; padding: 0; gap: 10px; line-height: 1.65; }
+#services .service-body li { position: relative; padding-inline-start: 20px; }
+#services .service-body li::before { content: ""; position: absolute; inset-inline-start: 0; top: .72em; width: 7px; height: 7px; border-radius: 50%; background: var(--service-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--service-accent) 13%, transparent); }
+#services .service-card:nth-child(1) .service-body ul { color: rgba(255,255,255,.77); }
+#services .service-tag-new { color: #c9ffe5; background: rgba(99,221,162,.13); border: 1px solid rgba(99,221,162,.30); padding: 5px 11px; }
+
+/* 3) Why FitMonde: a dark mission band to break the light-page monotony */
+#programmes {
+  overflow: hidden;
+  color: #fff;
+  background:
+    radial-gradient(circle at 12% 20%, rgba(181,47,133,.20), transparent 24rem),
+    radial-gradient(circle at 88% 80%, rgba(24,170,101,.16), transparent 26rem),
+    linear-gradient(135deg, #06172f 0%, #0a255b 58%, #103f91 100%);
+  border: 0;
+}
+#programmes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,.13) 1px, transparent 0);
+  background-size: 28px 28px;
+  opacity: .35;
+  pointer-events: none;
+}
+#programmes .container { z-index: 1; }
+#programmes .section-label { color: #ffd66f; }
+#programmes .waypoint::before { background: var(--gold); border-color: rgba(245,191,63,.16); box-shadow: 0 0 0 1px rgba(245,191,63,.35); }
+#programmes .waypoint::after { background: rgba(245,191,63,.45); }
+#programmes h2 { color: #fff; max-width: 860px; }
+#programmes .section-intro { color: rgba(255,255,255,.72); max-width: 800px; }
+#programmes .why-grid { align-items: stretch; }
+#programmes .why-card {
+  min-height: 290px;
+  color: #fff;
+  background: rgba(255,255,255,.075);
+  border-color: rgba(255,255,255,.14);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 20px 50px rgba(0,0,0,.16);
+  backdrop-filter: blur(12px);
+}
+#programmes .why-card:hover { border-color: rgba(255,255,255,.28); box-shadow: 0 25px 58px rgba(0,0,0,.23); }
+#programmes .why-card h3 { color: #fff; font-size: 1.3rem; }
+#programmes .why-card p { color: rgba(255,255,255,.74); }
+#programmes .why-card .coord-tag { color: #ffd66f; }
+#programmes .why-card::before { color: rgba(255,255,255,.07); }
+#programmes .why-card:nth-child(1)::after { background: var(--blue); }
+#programmes .why-card:nth-child(2)::after { background: var(--magenta); }
+#programmes .why-card:nth-child(3)::after { background: var(--gold); }
+
+/* 4) About: one immersive story panel instead of a text-and-card split */
+#about {
+  overflow: hidden;
+  padding-block: 112px;
+  background:
+    radial-gradient(circle at 12% 22%, rgba(181,47,133,.10), transparent 24rem),
+    radial-gradient(circle at 88% 78%, rgba(245,191,63,.13), transparent 26rem),
+    #f8faff;
+}
+#about .about-grid {
+  position: relative;
+  z-index: 1;
+  grid-template-columns: .92fr 1.08fr;
+  gap: 72px;
+  align-items: center;
+  padding: 72px;
+  border-radius: 44px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 9% 14%, rgba(181,47,133,.25), transparent 23rem),
+    radial-gradient(circle at 92% 88%, rgba(24,170,101,.18), transparent 25rem),
+    linear-gradient(135deg, #06162e 0%, #0a275f 52%, #123f8e 100%);
+  border: 1px solid rgba(255,255,255,.10);
+  box-shadow: 0 38px 92px rgba(7,29,78,.25);
+  overflow: hidden;
+}
+#about .about-grid::before {
+  content: "";
+  position: absolute;
+  width: 330px;
+  height: 330px;
+  border-radius: 50%;
+  inset-inline-start: -210px;
+  bottom: -185px;
+  border: 1px solid rgba(255,255,255,.11);
+  box-shadow: 0 0 0 42px rgba(255,255,255,.025), 0 0 0 86px rgba(255,255,255,.015);
+  pointer-events: none;
+}
+#about .about-grid::after {
+  content: "";
+  position: absolute;
+  width: 230px;
+  height: 230px;
+  border-radius: 50%;
+  inset-inline-end: -82px;
+  top: -112px;
+  background: rgba(245,191,63,.14);
+  border: 1px solid rgba(255,255,255,.10);
+  filter: blur(.2px);
+  pointer-events: none;
+}
+#about .about-grid > * { position: relative; z-index: 1; }
+#about .section-head { padding-inline: 0; }
+#about .section-label { color: #ffd66f; }
+#about .waypoint::before { background: var(--gold); border-color: rgba(245,191,63,.18); box-shadow: 0 0 0 1px rgba(245,191,63,.38); }
+#about .waypoint::after { background: rgba(245,191,63,.46); }
+#about h2 { color: #fff; max-width: 620px; }
+#about .about-text p { color: rgba(255,255,255,.68); font-size: 1.02rem; line-height: 1.9; }
+#about .about-text p:first-child {
+  margin-bottom: 20px;
+  padding-inline-start: 20px;
+  border-inline-start: 3px solid var(--magenta);
+  color: rgba(255,255,255,.88);
+  font-size: 1.13rem;
+}
+#about .values { gap: 9px; margin-top: 30px; }
+#about .pill {
+  padding: 8px 14px;
+  color: rgba(255,255,255,.82);
+  background: rgba(255,255,255,.075);
+  border: 1px solid rgba(255,255,255,.13);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  backdrop-filter: blur(8px);
+}
+#about .pill:nth-child(1), #about .pill:nth-child(4) { color: #bfe7ff; border-color: rgba(59,147,207,.30); background: rgba(59,147,207,.10); }
+#about .pill:nth-child(2), #about .pill:nth-child(5) { color: #bff8dc; border-color: rgba(24,170,101,.30); background: rgba(24,170,101,.10); }
+#about .pill:nth-child(3), #about .pill:nth-child(6) { color: #ffd1ee; border-color: rgba(181,47,133,.31); background: rgba(181,47,133,.11); }
+#about .about-visual {
+  padding: 0;
+  gap: 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+#about .about-visual::before { display: none; }
+#about .stat-row {
+  gap: 1px;
+  padding: 1px;
+  overflow: hidden;
+  border-radius: 28px;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.11);
+  box-shadow: 0 24px 58px rgba(0,0,0,.16);
+  backdrop-filter: blur(14px);
+}
+#about .stat-item,
+#about .stat-item:nth-child(n) {
+  min-height: 138px;
+  padding: 27px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  border: 0;
+  border-radius: 0;
+  background: rgba(255,255,255,.072);
+  box-shadow: none;
+  transition: background .25s ease, transform .25s ease;
+}
+#about .stat-item:hover { background: rgba(255,255,255,.13); }
+#about .stat-num { margin-bottom: 10px; color: #8ed1ff; font-size: 2.7rem; font-weight: 800; }
+#about .stat-num.sage { color: #72e8ad; }
+#about .stat-num.ink { color: #f58bcf; }
+#about .stat-num.gold { color: #ffd66f; }
+#about .stat-label { color: rgba(255,255,255,.68); font-size: .88rem; line-height: 1.5; }
+#about .about-quote {
+  padding: 27px 30px 27px 58px;
+  border: 0;
+  border-radius: 24px;
+  color: var(--navy-deep);
+  background: linear-gradient(120deg, #fff7df 0%, #fff 54%, #fdf0f8 100%);
+  box-shadow: 0 22px 48px rgba(0,0,0,.14);
+  font-size: 1.02rem;
+  line-height: 1.65;
+}
+[dir="rtl"] #about .about-quote { padding: 27px 58px 27px 30px; }
+#about .about-quote::before { top: 13px; left: 20px; color: var(--magenta); font-size: 3rem; }
+[dir="rtl"] #about .about-quote::before { left: auto; right: 20px; }
+
+/* 5) Contact: finish with a designed destination, not another generic card row */
+#contact {
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 80% 0%, rgba(59,147,207,.18), transparent 24rem),
+    linear-gradient(180deg, #edf4ff 0%, #f8faff 100%);
+  border-top: 0;
+}
+#contact .section-head {
+  max-width: none;
+  padding: 36px 40px;
+  margin-bottom: 30px;
+  border-radius: 28px;
+  background: linear-gradient(120deg, #071d4e 0%, #12399b 72%, #1d58c5 100%);
+  box-shadow: 0 24px 56px rgba(7,29,78,.18);
+  overflow: hidden;
+  position: relative;
+}
+#contact .section-head::after {
+  content: "";
+  position: absolute;
+  width: 160px; height: 160px;
+  border-radius: 50%;
+  right: 7%; top: -88px;
+  background: rgba(245,191,63,.20);
+}
+[dir="rtl"] #contact .section-head::after { right: auto; left: 7%; }
+#contact .section-head > * { position: relative; z-index: 1; }
+#contact .section-label { color: #ffd66f; }
+#contact .waypoint::before { background: var(--gold); border-color: rgba(245,191,63,.16); box-shadow: 0 0 0 1px rgba(245,191,63,.35); }
+#contact .waypoint::after { background: rgba(245,191,63,.45); }
+#contact h2 { color: #fff; }
+#contact .section-head { max-width: none; }
+#contact .section-intro { color: rgba(255,255,255,.74); max-width: none; }
+#contact .contact-grid { gap: 18px; }
+#contact .contact-card { min-height: 190px; justify-content: center; }
+#contact .contact-card:nth-child(1) { border-bottom: 5px solid var(--magenta); }
+#contact .contact-card:nth-child(2) { border-bottom: 5px solid var(--green); }
+#contact .contact-card:nth-child(3) { border-bottom: 5px solid var(--blue); }
+#contact .contact-card:nth-child(1) .contact-icon { background: var(--magenta-soft); color: var(--magenta); border-color: rgba(181,47,133,.18); }
+#contact .contact-card:nth-child(2) .contact-icon { background: var(--green-soft); color: var(--green-deep); border-color: rgba(24,170,101,.18); }
+#contact .contact-card:nth-child(3) .contact-icon { background: var(--blue-soft); color: var(--navy); border-color: rgba(59,147,207,.18); }
+
+@media (max-width: 960px) {
+  #inscription .cta-block { background: linear-gradient(145deg, #071d4e 0%, #12399b 100%); }
+  #inscription .cta-content, [dir="rtl"] #inscription .cta-content { border: 0; }
+  #services .service-grid { grid-template-columns: 1fr; }
+  #services .service-card:nth-child(n) { grid-column: 1; min-height: auto; }
+  #programmes .why-card { min-height: auto; }
+  #about .about-grid { grid-template-columns: 1fr; gap: 48px; padding: 50px; }
+  #contact .section-head { padding: 32px; }
+}
+@media (max-width: 700px) {
+  #services .section-head { margin-bottom: 38px; }
+  #services .service-grid { gap: 18px; }
+  #services .service-card { min-height: auto; padding: 28px 24px; gap: 22px; border-radius: 24px; }
+  #services .service-card::before { font-size: 6.2rem; inset-inline-end: 18px; }
+  #services .service-icon { width: 58px; height: 58px; border-radius: 18px; }
+  #services .service-body h3,
+  #services .service-card:nth-child(1) .service-body h3 { max-width: 88%; font-size: 1.22rem; }
+  #about { padding-block: 72px; }
+  #about .about-grid { gap: 40px; padding: 32px 24px; border-radius: 30px; }
+  #about .about-text p:first-child { font-size: 1.05rem; padding-inline-start: 15px; }
+  #about .stat-item, #about .stat-item:nth-child(n) { min-height: 124px; padding: 22px 20px; }
+  #about .stat-num { font-size: 2.25rem; }
+  #about .about-quote { padding: 24px 24px 24px 52px; }
+  [dir="rtl"] #about .about-quote { padding: 24px 52px 24px 24px; }
+  #contact .section-head { padding: 27px 23px; border-radius: 22px; }
+  #contact .contact-card { min-height: auto; }
+}
+@media (max-width: 480px) {
+  #about .stat-row { grid-template-columns: 1fr; }
+  #about .stat-item, #about .stat-item:nth-child(n) { min-height: 108px; }
+}
+
+/* =========================================================
+   MOBILE & TABLET UX HARDENING
+   Final cascade layer for compact screens, long translations,
+   touch targets and landscape phones.
+   ========================================================= */
+.mini-value,
+.contact-value,
+.service-body li,
+.about-text,
+.footer-copy { overflow-wrap: anywhere; }
+
+.mobile-menu {
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+
+@media (max-width: 960px) {
+  .hero-card { width: 100%; }
+  .cta-side .btn { flex: 1 1 240px; }
+}
+
+@media (max-width: 700px) {
+  .site-photo-header { height: clamp(210px, 56.25vw, 394px); }
+
+  .globe-badge {
+    max-width: 100%;
+    align-items: flex-start;
+    white-space: normal;
+    line-height: 1.55;
+  }
+  .globe-badge-icon { flex: 0 0 24px; }
+
+  .hero-actions .btn,
+  .cta-side .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.45;
+  }
+
+  .mobile-menu a,
+  #services .service-body h3,
+  #about h2 { overflow-wrap: anywhere; }
+}
+
+@media (max-width: 520px) {
+  /* Languages remain available at the top of the open menu. */
+  .nav-right { display: none; }
+  .nav { gap: 10px; }
+  .brand { gap: 8px; min-width: 0; }
+  .brand img { width: 40px; height: 40px; }
+
+  .mobile-menu { padding-inline: 16px; }
+  .mobile-lang .lang-btn { min-height: 44px; }
+
+  .gallery-arrow { width: 40px; height: 40px; }
+  .gallery-caption { padding-inline: 18px; }
+  .gallery-caption .caption-title { font-size: 1.05rem; }
+  .gallery-caption .caption-sub { font-size: .82rem; line-height: 1.45; }
+
+  #services .service-card::before { font-size: 5.2rem; }
+  .mini-value.force-ltr { max-width: 100%; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 360px) {
+  .brand span { font-size: 1rem; }
+  .mobile-menu { padding-inline: 12px; }
+  .hero-card { padding-inline: 18px; }
+  #about .about-grid { padding-inline: 18px; }
+
+  .gallery-arrow.prev { left: 6px; }
+  .gallery-arrow.next { right: 6px; }
+  [dir="rtl"] .gallery-arrow.prev { left: auto; right: 6px; }
+  [dir="rtl"] .gallery-arrow.next { right: auto; left: 6px; }
+}
+
+@media (max-width: 960px) and (max-height: 520px) and (orientation: landscape) {
+  .site-photo-header { height: clamp(210px, 65svh, 320px); }
+}
+
+/* =========================================================
+   TRIAL: stronger FitMonde identity in the navigation + hero
+   ========================================================= */
+@media (min-width: 521px) {
+  .brand img { width: 54px; height: 54px; }
+}
+
+.hero-identity {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 30px;
+}
+
+.hero-logo-frame {
+  width: 190px;
+  height: 161px;
+  flex: none;
+  display: block;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero-logo-frame::after {
+  content: none;
+}
+
+.hero-logo-frame img {
+  display: block;
+  width: 190px;
+  height: 161px;
+  object-fit: contain;
+  opacity: 1;
+  filter: none;
+}
+
+.hero-identity .globe-badge {
+  max-width: 360px;
+  margin-bottom: 0;
+}
+
+@media (max-width: 700px) {
+  .hero-identity {
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 25px;
+  }
+
+  .hero-logo-frame {
+    width: 142px;
+    height: 120px;
+  }
+
+  .hero-logo-frame img {
+    width: 142px;
+    height: 120px;
+  }
+
+  .hero-identity .globe-badge {
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 390px) {
+  .hero-logo-frame {
+    width: 128px;
+    height: 108px;
+  }
+
+  .hero-logo-frame img {
+    width: 128px;
+    height: 108px;
+  }
+}
+
+
+/* Class catalogue: no fixed dates; shared information and registration. */
+.event-class-icon { display:flex; align-items:center; justify-content:center; width:68px; height:68px; border-radius:16px; background:var(--blue-soft); color:var(--navy-deep); border:1px solid var(--line); }
+.event-class-icon svg { width:30px; height:30px; }
+.event-class-icon.sport { background:var(--green-soft); color:var(--green-deep); }
+.event-sports { padding-inline-start:20px; margin:12px 0 0; color:var(--muted); font-size:.9rem; line-height:1.8; overflow-wrap:anywhere; }
+.event-sports li + li { margin-top:5px; }
+.event-contact-actions { display:flex; flex-direction:column; gap:12px; position:relative; z-index:1; }
+.events-newsletter .btn.event-register { background:var(--gold); border-color:var(--gold); color:var(--navy-deep); white-space:normal; text-align:center; }
+.events-newsletter .btn.event-register:hover { background:#ffd66f; }
+.events-newsletter .event-help { margin:6px 0 0; text-align:center; font-size:.9rem; line-height:1.6; }
+.event-info { min-width:0; overflow-wrap:anywhere; }
+@media (max-width:700px) { .event-class-icon { width:60px; height:60px; } }
+
+
+/* Final registration layout: override the later desktop grid on compact screens. */
+#inscription .cta-content,
+#inscription .cta-side { min-width: 0; }
+@media (max-width: 960px) {
+  #inscription .cta-block { grid-template-columns: minmax(0, 1fr); }
+  #inscription .cta-content,
+  [dir="rtl"] #inscription .cta-content { border: 0; }
+  #inscription .cta-side,
+  [dir="rtl"] #inscription .cta-side {
+    padding: 0 42px 40px;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: stretch;
+    gap: 14px;
+  }
+  #inscription .cta-side .btn {
+    flex: 1 1 220px;
+    min-height: 52px;
+    height: auto;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+@media (max-width: 700px) {
+  #inscription .cta-block { border-radius: 24px; }
+  #inscription .cta-content { padding: 30px 24px 24px; }
+  #inscription .cta-content h2 { font-size: clamp(1.5rem, 6.5vw, 1.9rem); line-height: 1.45; overflow-wrap: anywhere; }
+  #inscription .cta-content p { font-size: 1rem; line-height: 1.85; overflow-wrap: anywhere; }
+  #inscription .cta-side,
+  [dir="rtl"] #inscription .cta-side {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 0 24px 28px;
+    gap: 12px;
+  }
+  #inscription .cta-side .btn {
+    flex: 0 0 auto;
+    width: 100%;
+    min-height: 52px;
+    height: auto;
+    padding: 14px 18px;
+  }
+}
+@media (max-width: 360px) {
+  #inscription .cta-content { padding-inline: 20px; }
+  #inscription .cta-side,
+  [dir="rtl"] #inscription .cta-side { padding-inline: 20px; }
+}
+
+
+/* Join FitMonde: one title, three ways to participate. */
+#inscription .cta-content { display: flex; flex-direction: column; justify-content: center; }
+#inscription .cta-content h2 { margin-bottom: 0; }
+
+  </style>
+</head>
+<body>
+  <header class="topbar" id="topbar">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="FitMonde">
+        <img src="images/fitmonde-logo-enhanced.png" alt="Logo FitMonde" />
+        <span>FitMonde</span>
+      </a>
+      <ul class="nav-links" aria-label="Navigation">
+        <li><a href="#events" data-i18n="nav.events">Activités</a></li>
+        <li><a href="#gallery" data-i18n="nav.gallery">Galerie</a></li>
+        <li><a href="#services" data-i18n="nav.services">Services</a></li>
+        <li><a href="#about" data-i18n="nav.about">À propos</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <div class="lang-switcher" role="group" aria-label="Language / Langue / زبان">
+          <button class="lang-btn" data-lang="fa" type="button" aria-label="فارسی">فا</button>
+          <button class="lang-btn active" data-lang="fr" type="button" aria-label="Français">FR</button>
+          <button class="lang-btn" data-lang="en" type="button" aria-label="English">EN</button>
+        </div>
+        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfIse6EsQSVE8FBGTBHjFnp4tR9aCga85atR284APqA9Hwa0A/viewform" target="_blank" rel="noopener" data-i18n="nav.register">S'inscrire</a>
+      </div>
+      <button class="hamburger" id="hamburger" type="button" aria-label="Menu" aria-controls="mobileMenu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <nav class="mobile-menu" id="mobileMenu" aria-label="Menu mobile" aria-hidden="true">
+    <div class="mobile-lang">
+          <button class="lang-btn" type="button" data-lang="fa" data-mobile="true">فارسی</button>
+          <button class="lang-btn active" type="button" data-lang="fr" data-mobile="true">Français</button>
+          <button class="lang-btn" type="button" data-lang="en" data-mobile="true">English</button>
+        </div>
+    <a href="#events" class="mobile-link" data-i18n="nav.events">Activités</a>
+    <a href="#gallery" class="mobile-link" data-i18n="nav.gallery">Galerie</a>
+    <a href="#services" class="mobile-link" data-i18n="nav.services">Services</a>
+    <a href="#about" class="mobile-link" data-i18n="nav.about">À propos</a>
+    <a href="#contact" class="mobile-link" data-i18n="nav.contact">Contact</a>
+    <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSfIse6EsQSVE8FBGTBHjFnp4tR9aCga85atR284APqA9Hwa0A/viewform" target="_blank" rel="noopener" data-i18n="nav.register">S'inscrire</a>
+  </nav>
+
+  <main id="top">
+    <figure class="site-photo-header">
+      <img src="images/fitmonde-community-header.jpg" alt="Membres de la communauté FitMonde réunis lors d’une activité en plein air" width="1280" height="720" fetchpriority="high" decoding="async" />
+      <figcaption class="site-photo-caption">
+        <div class="photo-identity">
+          <img class="photo-identity-logo" src="images/fitmonde-logo-enhanced.png" alt="" width="1362" height="1155" decoding="async" />
+          <div class="photo-identity-label"><span data-i18n="hero.photoCategory">Collectif à but non lucratif</span></div>
+          <strong class="photo-identity-name" data-i18n-html="hero.photoName"><span class="photo-name-lead">Fit</span><span class="photo-name-tail">Monde</span></strong>
+        </div>
+      </figcaption>
+    </figure>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 data-i18n-html="hero.title">Apprenons ensemble, <em>faisons du sport</em><br>et <span class="accent-sage">créons des liens</span><br>avec FitMonde.</h1>
+          <p class="hero-desc" data-i18n="hero.desc">FitMonde est un collectif communautaire à but non lucratif du Grand Montréal, créé pour soutenir les personnes immigrantes et les résidents de Montréal. Ici, nous apprenons, bougeons et créons des liens ensemble afin de bâtir une vie plus saine et plus épanouissante — parce qu’en prenant soin de nous, nous contribuons aussi à rendre le monde qui nous entoure plus beau.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#events" data-i18n="hero.cta1">Voir les cours et activités</a>
+            <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSfIse6EsQSVE8FBGTBHjFnp4tR9aCga85atR284APqA9Hwa0A/viewform" target="_blank" rel="noopener" data-i18n="hero.cta2">S'inscrire</a>
+          </div>
+        </div>
+        <aside class="hero-card" aria-label="FitMonde quick overview">
+          <div class="hero-card-head">
+            <div class="hero-kicker" data-i18n="hero.cardKicker">Services</div>
+            <h3 class="hero-card-title" data-i18n="hero.cardTitle">Ce que vous trouverez chez FitMonde</h3>
+          </div>
+          <ul class="quick-list">
+            <li class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22z"></path><path d="M4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"></path></svg></span><span data-i18n="hero.q1">Cours gratuits de français et d’anglais adaptés à votre niveau</span></li>
+            <li class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M8 6h8M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"></path></svg></span><span data-i18n="hero.qMath">Cours gratuits de mathématiques pour enfants</span></li>
+            <li class="quick-item"><span class="quick-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.2-6 4.3 12 2.2-6H21"></path></svg></span><span data-i18n="hero.q2">Sport, bien-être, rencontres et programmes sociaux</span></li>
+          </ul>
+          <div class="hero-mini-grid">
+            <a class="mini-card" href="mailto:Info@fitMonde.org">
+              <span class="mini-label" data-i18n="hero.info1.label">Email</span>
+              <span class="mini-value force-ltr">Info@fitMonde.org</span>
+            </a>
+            <a class="mini-card" href="tel:+15147462309">
+              <span class="mini-label" data-i18n="hero.info2.label">Téléphone</span>
+              <span class="mini-value force-ltr">514 746-2309</span>
+            </a>
+            <a class="mini-card wide" href="https://www.google.com/maps/search/?api=1&amp;query=484%20Comeau%2C%20Saint-Lambert%2C%20J4R%202A4" target="_blank" rel="noopener">
+              <span class="mini-label" data-i18n="hero.info3.label">Adresse</span>
+              <span class="mini-value force-ltr">484 Comeau, Saint-Lambert, J4R 2A4</span>
+            </a>
+          </div>
+          <p class="hero-note" data-i18n="hero.cardNote">Une question ou envie de participer ? Contactez-nous par téléphone ou par courriel et nous vous orienterons vers le bon programme.</p>
+        </aside>
+      </div>
+    </section>
+
+
+    <section id="events">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-label"><span class="waypoint"></span><span data-i18n="events.label">Cours et activités</span></div><h2 data-i18n="events.title">Les cours de FitMonde</h2></div>
+        <div class="events-layout">
+          <div class="event-list">
+            <div class="event-card reveal">
+              <div class="event-class-icon sport" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8M3 10v4M18 8v8M21 10v4M6 12h12"/></svg></div>
+              <div class="event-info"><h3 data-i18n="events.e1.title">Cours de sport</h3><ul class="event-sports"><li data-i18n="events.e1.sport1">Patinage</li><li data-i18n="events.e1.sport2">Aquafitness</li><li data-i18n="events.e1.sport3">Mouvements correctifs avec approche somatique</li><li data-i18n="events.e1.sport4">Body Motion</li></ul></div>
+              <div class="event-meta"><span class="event-tag sport" data-i18n="events.e1.tag">Sport</span><span class="event-time" data-i18n="events.e1.when">Sur inscription</span></div>
+            </div>
+            <div class="event-card reveal reveal-delay-1">
+              <div class="event-class-icon langue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 9h8M8 13h5"/></svg></div>
+              <div class="event-info"><h3 data-i18n="events.e3.title">Cours de français</h3><p data-i18n="events.e3.desc">Cours gratuits adaptés à votre niveau</p></div>
+              <div class="event-meta"><span class="event-tag langue" data-i18n="events.e3.tag">Langue</span><span class="event-time" data-i18n="events.e3.when">Sur inscription</span></div>
+            </div>
+            <div class="event-card reveal reveal-delay-2">
+              <div class="event-class-icon langue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/><path d="M8 9h8M8 13h5"/></svg></div>
+              <div class="event-info"><h3 data-i18n="events.e2.title">Cours d’anglais</h3><p data-i18n="events.e2.desc">Cours gratuits adaptés à votre niveau</p></div>
+              <div class="event-meta"><span class="event-tag langue" data-i18n="events.e2.tag">Langue</span><span class="event-time" data-i18n="events.e2.when">Sur inscription</span></div>
+            </div>
+            <div class="event-card reveal reveal-delay-3">
+              <div class="event-class-icon jeunesse" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"/><path d="M8 6h8M8 10h1M12 10h1M16 10h.01M8 14h1M12 14h1M16 14h.01M8 18h1M12 18h1M16 18h.01"/></svg></div>
+              <div class="event-info"><h3 data-i18n="events.e4.title">Cours de mathématiques pour enfants</h3><p data-i18n="events.e4.desc">Cours gratuits pour les enfants · Places limitées, inscription requise</p></div>
+              <div class="event-meta"><span class="event-tag jeunesse" data-i18n="events.e4.tag">Jeunesse</span><span class="event-time" data-i18n="events.e4.when">Sur inscription</span></div>
+            </div>
+          </div>
+          <div class="events-sidebar reveal">
+            <div class="events-newsletter"><img src="images/fitmonde-logo-enhanced.png" alt="FitMonde" /><h3 data-i18n="events.side.title">Informations et inscription</h3><p data-i18n="events.side.desc">Pour consulter les jours et les horaires des cours et vous inscrire en ligne, cliquez sur le bouton ci-dessous.</p><div class="event-contact-actions"><a class="btn event-register" href="https://docs.google.com/forms/d/e/1FAIpQLSfIse6EsQSVE8FBGTBHjFnp4tR9aCga85atR284APqA9Hwa0A/viewform" target="_blank" rel="noopener" data-i18n="events.side.register">S’inscrire aux cours</a><p class="event-help" data-i18n="events.side.help">Une question ? Appelez-nous.</p><a class="btn force-ltr" href="tel:+15147462309" data-i18n="events.side.btn">514 746-2309</a></div></div>
+            <div class="events-calendar-note"><strong data-i18n="events.side.note.title">Attention :</strong> <span data-i18n="events.side.note.desc">Les places sont limitées dans tous les cours. Inscrivez-vous dès que possible pour réserver votre place.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="gallery">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-label"><span class="waypoint"></span><span data-i18n="gallery.label">Galerie</span></div><h2 data-i18n="gallery.title">Des moments qui rassemblent.</h2><p class="section-intro" data-i18n="gallery.desc">Un aperçu de nos activités, ateliers et rencontres, où se côtoient nouveaux arrivants et Montréalais de longue date.</p></div>
+        <div class="gallery-slider reveal" id="gallerySlider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Galerie FitMonde">
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="galleryTrack">
+            <div class="gallery-slide" role="group" aria-roledescription="slide">
+              <!-- PHOTO : déposez simplement votre image sous le nom images/gallery-1.jpg
+                   Si le fichier n'existe pas encore, le visuel de secours coloré s'affiche automatiquement. -->
+              <div class="slide-placeholder">
+                <div class="slide-color-overlay"></div>
+                <img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />
+                <span class="slide-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span>
+              </div>
+              <img class="slide-photo" src="images/gallery-1.jpg" alt="Rencontres communautaires en plein air" data-i18n-alt="gallery.g1.caption" loading="lazy" decoding="async" onerror="this.remove()" />
+              <div class="gallery-caption">
+                <span class="caption-title" data-i18n="gallery.g1.caption">Rencontres communautaires en plein air</span>
+                <span class="caption-sub" data-i18n="gallery.g1.date">Bouger et créer des liens ensemble</span>
+              </div>
+            </div>
+            <div class="gallery-slide" role="group" aria-roledescription="slide">
+              <!-- PHOTO : déposez simplement votre image sous le nom images/gallery-2.jpg
+                   Si le fichier n'existe pas encore, le visuel de secours coloré s'affiche automatiquement. -->
+              <div class="slide-placeholder">
+                <div class="slide-color-overlay"></div>
+                <img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />
+                <span class="slide-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span>
+              </div>
+              <img class="slide-photo" src="images/gallery-2.jpg" alt="Activités sportives et bien-être" data-i18n-alt="gallery.g2.caption" loading="lazy" decoding="async" onerror="this.remove()" />
+              <div class="gallery-caption">
+                <span class="caption-title" data-i18n="gallery.g2.caption">Activités sportives et bien-être</span>
+                <span class="caption-sub" data-i18n="gallery.g2.date">Bouger ensemble dans un cadre accueillant</span>
+              </div>
+            </div>
+            <div class="gallery-slide" role="group" aria-roledescription="slide">
+              <!-- PHOTO : déposez simplement votre image sous le nom images/gallery-3.jpg
+                   Si le fichier n'existe pas encore, le visuel de secours coloré s'affiche automatiquement. -->
+              <div class="slide-placeholder">
+                <div class="slide-color-overlay"></div>
+                <img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />
+                <span class="slide-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span>
+              </div>
+              <img class="slide-photo" src="images/gallery-3.jpg" alt="Cours de langue gratuits" data-i18n-alt="gallery.g3.caption" loading="lazy" decoding="async" onerror="this.remove()" />
+              <div class="gallery-caption">
+                <span class="caption-title" data-i18n="gallery.g3.caption">Cours de langue gratuits</span>
+                <span class="caption-sub" data-i18n="gallery.g3.date">Français et anglais, selon votre niveau</span>
+              </div>
+            </div>
+            <div class="gallery-slide" role="group" aria-roledescription="slide">
+              <!-- PHOTO : déposez simplement votre image sous le nom images/gallery-4.jpg
+                   Si le fichier n'existe pas encore, le visuel de secours coloré s'affiche automatiquement. -->
+              <div class="slide-placeholder">
+                <div class="slide-color-overlay"></div>
+                <img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />
+                <span class="slide-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span>
+              </div>
+              <img class="slide-photo" src="images/gallery-4.jpg" alt="Outils modernes pour l’apprentissage des langues" data-i18n-alt="gallery.g4.caption" loading="lazy" decoding="async" onerror="this.remove()" />
+              <div class="gallery-caption">
+                <span class="caption-title" data-i18n="gallery.g4.caption">Outils modernes pour l’apprentissage des langues</span>
+                <span class="caption-sub" data-i18n="gallery.g4.date">Apprentissage interactif avec des applications éducatives</span>
+              </div>
+            </div>
+            <div class="gallery-slide" role="group" aria-roledescription="slide">
+              <div class="slide-placeholder">
+                <div class="slide-color-overlay"></div>
+                <img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />
+                <span class="slide-placeholder-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"></path></svg></span>
+              </div>
+              <img class="slide-photo" src="images/gallery-5.jpg" alt="Découvertes en plein air" data-i18n-alt="gallery.g5.caption" loading="lazy" decoding="async" onerror="this.remove()" />
+              <div class="gallery-caption">
+                <span class="caption-title" data-i18n="gallery.g5.caption">Découvertes en plein air</span>
+                <span class="caption-sub" data-i18n="gallery.g5.date">Une sortie au grand air, au contact des animaux</span>
+              </div>
+            </div>
+            </div>
+          </div>
+          <button class="gallery-arrow prev" id="galleryPrev" type="button" aria-label="Photo précédente" data-i18n-aria="gallery.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg></button>
+          <button class="gallery-arrow next" id="galleryNext" type="button" aria-label="Photo suivante" data-i18n-aria="gallery.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg></button>
+        </div>
+        <div class="gallery-controls reveal">
+          <div class="gallery-dots" id="galleryDots" role="group" aria-label="Choisir une photo" data-i18n-aria="gallery.choose"></div>
+          <span class="gallery-counter" id="galleryCounter">1 / 5</span>
+        </div>
+        <p class="gallery-upload-note reveal"><span data-i18n="gallery.note">Vous avez des photos d'activités FitMonde ?</span> <a href="mailto:Info@fitMonde.org" data-i18n="gallery.noteLink">Envoyez-les nous</a></p>
+      </div>
+    </section>
+
+    <section id="inscription">
+      <div class="container reveal">
+        <div class="cta-block">
+          <div class="cta-content"><h2 data-i18n="cta.title">Envie de nous rejoindre ?</h2></div>
+          <div class="cta-side"><a class="btn white" href="https://docs.google.com/forms/d/e/1FAIpQLSfIse6EsQSVE8FBGTBHjFnp4tR9aCga85atR284APqA9Hwa0A/viewform" target="_blank" rel="noopener" data-i18n="cta.btn1">Formulaire d'inscription</a><a class="btn white" href="mailto:info@fitmonde.org?subject=FitMonde%20-%20CV" data-i18n="cta.btnResume">Envoyer un CV</a><a class="btn white" href="https://docs.google.com/forms/d/e/1FAIpQLScshTCkl3r0lK-P7DvnEMUqOOIeqPsCvOpoJ1qeOPdRfLdgcw/viewform" target="_blank" rel="noopener" data-i18n="cta.btn2">Répondre au sondage</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label"><span class="waypoint"></span><span data-i18n="services.label">Services</span></div>
+          <h2 data-i18n="services.title">Des activités pour apprendre, bouger et créer des liens.</h2>
+          <p class="section-intro" data-i18n="services.desc">Quatre façons complémentaires de participer à FitMonde : apprendre, bouger, découvrir et être accompagné selon vos besoins.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card feature reveal reveal-delay-1"><div class="service-icon sage"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 8 6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"></path></svg></div><div class="service-body"><h3><span data-i18n="services.s1.title">Cours de langue gratuits</span><span class="service-tag-new" data-i18n="services.s1.new">Selon votre niveau</span></h3><ul><li data-i18n="services.s1.l1">Français et anglais, adaptés à votre niveau</li><li data-i18n="services.s1.l2">Niveaux débutant, intermédiaire et avancé</li><li data-i18n="services.s1.l3">Un cadre accueillant, pour les nouveaux arrivants comme pour les résidents de longue date</li></ul></div></article>
+          <article class="service-card reveal reveal-delay-2"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l2.2-6 4.3 12 2.2-6H21"></path></svg></div><div class="service-body"><h3 data-i18n="services.s2.title">Activités sportives</h3><ul><li data-i18n="services.s2.l1">Ateliers de mouvements correctifs et cours dynamiques BodyMotion</li><li data-i18n="services.s2.l2">Activités aquatiques et entraînements dans l’eau</li><li data-i18n="services.s2.l3">Patinage, ski et autres activités sportives saisonnières</li></ul></div></article>
+          <article class="service-card reveal reveal-delay-1"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg></div><div class="service-body"><h3 data-i18n="services.s3.title">Activités culturelles</h3><ul><li data-i18n="services.s3.l1">Rencontres sociales et événements communautaires</li><li data-i18n="services.s3.l2">Découverte de différentes cultures et expériences</li><li data-i18n="services.s3.l3">Espaces de partage et de connexion</li></ul></div></article>
+          <article class="service-card reveal reveal-delay-2"><div class="service-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path><path d="M8 8h8M8 12h5"></path></svg></div><div class="service-body"><h3 data-i18n="services.s4.title">Ateliers et accompagnement</h3><ul><li data-i18n="services.s4.l1">Ateliers sur l'intégration, le bien-être et la vie communautaire</li><li data-i18n="services.s4.l2">Soutien face aux barrières linguistiques et culturelles</li><li data-i18n="services.s4.l3">Ressources pour mieux participer à la vie locale et communautaire</li></ul></div></article>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section id="programmes">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-label"><span class="waypoint"></span><span data-i18n="why.label">Pourquoi FitMonde</span></div>
+          <h2 data-i18n="why.title">Un collectif à but non lucratif au service de la communauté.</h2>
+          <p class="section-intro" data-i18n="why.desc">Notre rôle est de transformer des besoins simples — apprendre, rester actif et rencontrer des gens — en expériences concrètes qui renforcent la vie communautaire.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal reveal-delay-1"><span class="coord-tag" data-i18n="why.c1.tag">Éducation</span><h3 data-i18n="why.c1.title">Apprentissage et progression</h3><p data-i18n="why.c1.desc">Des cours et des ateliers pour améliorer son français ou son anglais, acquérir des compétences utiles et gagner en confiance — à tout âge et à tout moment de son parcours.</p></article>
+          <article class="why-card reveal reveal-delay-2"><span class="coord-tag" data-i18n="why.c2.tag">Lien</span><h3 data-i18n="why.c2.title">Rencontres et appartenance</h3><p data-i18n="why.c2.desc">Un espace chaleureux pour rencontrer de nouvelles personnes, réduire l’isolement et créer des liens durables dans son quartier.</p></article>
+          <article class="why-card reveal reveal-delay-3"><span class="coord-tag" data-i18n="why.c3.tag">Accessible</span><h3 data-i18n="why.c3.title">Gratuit ou à faible coût</h3><p data-i18n="why.c3.desc">Nous privilégions des formats gratuits ou à très faible coût afin que le prix ne devienne pas un obstacle à la participation.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+
+
+    <section id="about">
+      <div class="container about-grid">
+        <div>
+          <div class="section-head reveal" style="margin-bottom:24px"><div class="section-label"><span class="waypoint"></span><span data-i18n="about.label">À propos</span></div><h2 data-i18n="about.title">Le bien-être, la culture et l’éducation, accessibles à tous.</h2></div>
+          <div class="about-text reveal"><p data-i18n="about.p1">FitMonde est un collectif communautaire à but non lucratif fondé au Québec après la pandémie, en réponse au besoin de se retrouver, de bouger et de recréer des liens.</p><p data-i18n="about.p2">Aujourd’hui, nos activités éducatives, culturelles et sportives créent des occasions de progresser, de rester actif et de tisser des liens dans le Grand Montréal.</p><div class="values"><span class="pill" data-i18n="about.v1">Éducation</span><span class="pill" data-i18n="about.v2">Bien-être</span><span class="pill" data-i18n="about.v3">Pour tous les âges</span></div></div>
+        </div>
+        <div class="about-visual reveal"><div class="stat-row"><div class="stat-item"><div class="stat-num">4</div><div class="stat-label" data-i18n="about.stat1">Disciplines sportives</div></div><div class="stat-item"><div class="stat-num sage">3</div><div class="stat-label" data-i18n="about.stat2">Cours éducatifs</div></div><div class="stat-item"><div class="stat-num ink">100%</div><div class="stat-label" data-i18n="about.stat3">À but non lucratif</div></div><div class="stat-item"><div class="stat-num gold">120+</div><div class="stat-label" data-i18n="about.stat4">Participants à nos cours</div></div></div><div class="about-quote"><p data-i18n="about.quote">FitMonde — Ensemble, pour notre bien-être et une communauté en meilleure santé.</p></div></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head reveal"><div class="section-label"><span class="waypoint"></span><span data-i18n="contact.label">Contact</span></div><h2 data-i18n="contact.title">Contactez-nous</h2><p class="section-intro" data-i18n="contact.desc">Une question sur un cours, une inscription ou une collaboration ? Écrivez-nous, appelez-nous ou venez nous rencontrer à Saint-Lambert.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card reveal reveal-delay-1"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"></rect><path d="m3 7 9 6 9-6"></path></svg></div><div class="contact-label" data-i18n="contact.email.label">Email</div><div class="contact-value"><a class="force-ltr" href="mailto:Info@fitMonde.org">Info@fitMonde.org</a></div></div>
+          <div class="contact-card reveal reveal-delay-2"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.78.62 2.63a2 2 0 0 1-.45 2.11L8 9.73a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.85.29 1.73.5 2.63.62A2 2 0 0 1 22 16.92z"></path></svg></div><div class="contact-label" data-i18n="contact.phone.label">Téléphone</div><div class="contact-value"><a class="force-ltr" href="tel:+15147462309">514 746-2309</a></div></div>
+          <div class="contact-card reveal reveal-delay-3"><div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></div><div class="contact-label" data-i18n="contact.address.label">Adresse</div><div class="contact-value contact-address force-ltr">484 Comeau, Saint-Lambert, J4R 2A4</div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="footer-brand" href="#top" aria-label="FitMonde"><img src="images/fitmonde-logo-enhanced.png" alt="" aria-hidden="true" />FitMonde</a>
+      <div class="footer-links"><a href="https://www.instagram.com/fitmonde.official" target="_blank" rel="noopener">Instagram</a><a href="mailto:Info@fitMonde.org">Email</a><a class="force-ltr" href="tel:+15147462309">514 746-2309</a></div>
+      <span class="footer-copy" data-i18n="footer.copy">© 2026 FitMonde — collectif communautaire à but non lucratif. Tous droits réservés.</span>
+    </div>
+  </footer>
+
+  <script>
+  const translations = {
+    "fr": {
+        "nav": {
+            "events": "Activités",
+            "gallery": "Galerie",
+            "services": "Services",
+            "about": "À propos",
+            "contact": "Contact",
+            "register": "S'inscrire"
+        },
+        "hero": {
+            "photoCategory": "Collectif à but non lucratif",
+            "photoName": "<span class=\"photo-name-lead\">Fit</span><span class=\"photo-name-tail\">Monde</span>",
+            "title": "Apprenons ensemble, <em>faisons du sport</em><br>et <span class=\"accent-sage\">créons des liens</span><br>avec FitMonde.",
+            "desc": "FitMonde est un collectif communautaire à but non lucratif du Grand Montréal, créé pour soutenir les personnes immigrantes et les résidents de Montréal. Ici, nous apprenons, bougeons et créons des liens ensemble afin de bâtir une vie plus saine et plus épanouissante — parce qu’en prenant soin de nous, nous contribuons aussi à rendre le monde qui nous entoure plus beau.",
+            "cta1": "Voir les cours et activités",
+            "cta2": "S'inscrire",
+            "cardKicker": "Services",
+            "cardTitle": "Ce que vous trouverez chez FitMonde",
+            "cardDesc": "Un aperçu rapide de nos cours, activités et moyens de contact si vous avez des questions.",
+            "q1": "Cours gratuits de français et d’anglais adaptés à votre niveau",
+            "q2": "Sport, bien-être, rencontres et programmes sociaux",
+            "info1": {
+                "label": "Email"
+            },
+            "info2": {
+                "label": "Téléphone"
+            },
+            "cardNote": "Une question ou envie de participer ? Contactez-nous par téléphone ou par courriel et nous vous orienterons vers le bon programme.",
+            "qMath": "Cours gratuits de mathématiques pour enfants",
+            "info3": {
+                "label": "Adresse"
+            }
+        },
+        "services": {
+            "label": "Services",
+            "title": "Des activités pour apprendre, bouger et créer des liens.",
+            "desc": "Quatre façons complémentaires de participer à FitMonde : apprendre, bouger, découvrir et être accompagné selon vos besoins.",
+            "s1": {
+                "title": "Cours de langue gratuits",
+                "new": "Selon votre niveau",
+                "l1": "Français et anglais, adaptés à votre niveau",
+                "l2": "Niveaux débutant, intermédiaire et avancé",
+                "l3": "Un cadre accueillant, pour les nouveaux arrivants comme pour les résidents de longue date"
+            },
+            "s2": {
+                "title": "Activités sportives",
+                "l1": "Ateliers de mouvements correctifs et cours dynamiques BodyMotion",
+                "l2": "Activités aquatiques et entraînements dans l’eau",
+                "l3": "Patinage, ski et autres activités sportives saisonnières"
+            },
+            "s3": {
+                "title": "Activités culturelles",
+                "l1": "Rencontres sociales et événements communautaires",
+                "l2": "Découverte de différentes cultures et expériences",
+                "l3": "Espaces de partage et de connexion"
+            },
+            "s4": {
+                "title": "Ateliers et accompagnement",
+                "l1": "Ateliers sur l'intégration, le bien-être et la vie communautaire",
+                "l2": "Soutien face aux barrières linguistiques et culturelles",
+                "l3": "Ressources pour mieux participer à la vie locale et communautaire"
+            }
+        },
+        "why": {
+            "label": "Pourquoi FitMonde",
+            "title": "Un collectif à but non lucratif au service de la communauté.",
+            "desc": "Notre rôle est de transformer des besoins simples — apprendre, rester actif et rencontrer des gens — en expériences concrètes qui renforcent la vie communautaire.",
+            "c1": {
+                "tag": "Éducation",
+                "title": "Apprentissage et progression",
+                "desc": "Des cours et des ateliers pour améliorer son français ou son anglais, acquérir des compétences utiles et gagner en confiance — à tout âge et à tout moment de son parcours."
+            },
+            "c2": {
+                "tag": "Lien",
+                "title": "Rencontres et appartenance",
+                "desc": "Un espace chaleureux pour rencontrer de nouvelles personnes, réduire l’isolement et créer des liens durables dans son quartier."
+            },
+            "c3": {
+                "tag": "Accessible",
+                "title": "Gratuit ou à faible coût",
+                "desc": "Nous privilégions des formats gratuits ou à très faible coût afin que le prix ne devienne pas un obstacle à la participation."
+            }
+        },
+        "cta": {
+            "title": "Envie de nous rejoindre ?",
+            "btn1": "Formulaire d'inscription",
+            "btn2": "Répondre au sondage",
+            "btnResume": "Envoyer un CV"
+        },
+        "gallery": {
+            "label": "Galerie",
+            "title": "Des moments qui rassemblent.",
+            "desc": "Un aperçu de nos activités, ateliers et rencontres, où se côtoient nouveaux arrivants et Montréalais de longue date.",
+            "g1": {
+                "caption": "Rencontres communautaires en plein air",
+                "date": "Bouger et créer des liens ensemble"
+            },
+            "g2": {
+                "caption": "Activités sportives et bien-être",
+                "date": "Bouger ensemble dans un cadre accueillant"
+            },
+            "g3": {
+                "caption": "Cours de langue gratuits",
+                "date": "Français et anglais, selon votre niveau"
+            },
+            "g4": {
+                "caption": "Outils modernes pour l’apprentissage des langues",
+                "date": "Apprentissage interactif avec des applications éducatives"
+            },
+            "g5": {
+                "caption": "Découvertes en plein air",
+                "date": "Une sortie au grand air, au contact des animaux"
+            },
+            "note": "Vous avez des photos d'activités FitMonde ?",
+            "noteLink": "Envoyez-les nous",
+            "prev": "Photo précédente",
+            "next": "Photo suivante",
+            "choose": "Choisir une photo"
+        },
+        "events": {
+            "label": "Cours et activités",
+            "title": "Les cours de FitMonde",
+            "e1": {
+                "title": "Cours de sport",
+                "tag": "Sport",
+                "when": "Sur inscription",
+                "sport1": "Patinage",
+                "sport2": "Aquafitness",
+                "sport3": "Mouvements correctifs avec approche somatique",
+                "sport4": "Body Motion"
+            },
+            "e2": {
+                "title": "Cours d’anglais",
+                "desc": "Cours gratuits adaptés à votre niveau",
+                "tag": "Langue",
+                "when": "Sur inscription"
+            },
+            "e3": {
+                "title": "Cours de français",
+                "desc": "Cours gratuits adaptés à votre niveau",
+                "tag": "Langue",
+                "when": "Sur inscription"
+            },
+            "e4": {
+                "title": "Cours de mathématiques pour enfants",
+                "desc": "Cours gratuits pour les enfants · Places limitées, inscription requise",
+                "tag": "Jeunesse",
+                "when": "Sur inscription"
+            },
+            "side": {
+                "title": "Informations et inscription",
+                "desc": "Pour consulter les jours et les horaires des cours et vous inscrire en ligne, cliquez sur le bouton ci-dessous.",
+                "btn": "514 746-2309",
+                "register": "S’inscrire aux cours",
+                "note": {
+                    "title": "Attention :",
+                    "desc": "Les places sont limitées dans tous les cours. Inscrivez-vous dès que possible pour réserver votre place."
+                },
+                "help": "Une question ? Appelez-nous."
+            }
+        },
+        "about": {
+            "label": "À propos",
+            "title": "Le bien-être, la culture et l’éducation, accessibles à tous.",
+            "p1": "FitMonde est un collectif communautaire à but non lucratif fondé au Québec après la pandémie, en réponse au besoin de se retrouver, de bouger et de recréer des liens.",
+            "p2": "Aujourd’hui, nos activités éducatives, culturelles et sportives créent des occasions de progresser, de rester actif et de tisser des liens dans le Grand Montréal.",
+            "v1": "Éducation",
+            "v2": "Bien-être",
+            "v3": "Pour tous les âges",
+            "stat1": "Disciplines sportives",
+            "stat2": "Cours éducatifs",
+            "stat3": "À but non lucratif",
+            "stat4": "Participants à nos cours",
+            "quote": "FitMonde — Ensemble, pour notre bien-être et une communauté en meilleure santé."
+        },
+        "contact": {
+            "label": "Contact",
+            "title": "Contactez-nous",
+            "desc": "Une question sur un cours, une inscription ou une collaboration ? Écrivez-nous, appelez-nous ou venez nous rencontrer à Saint-Lambert.",
+            "email": {
+                "label": "Email"
+            },
+            "phone": {
+                "label": "Téléphone"
+            },
+            "address": {
+                "label": "Adresse"
+            }
+        },
+        "footer": {
+            "copy": "© 2026 FitMonde — collectif communautaire à but non lucratif. Tous droits réservés."
+        }
+    },
+    "en": {
+        "nav": {
+            "events": "Activities",
+            "gallery": "Gallery",
+            "services": "Services",
+            "about": "About",
+            "contact": "Contact",
+            "register": "Register"
+        },
+        "hero": {
+            "photoCategory": "Non-profit community collective",
+            "photoName": "<span class=\"photo-name-lead\">Fit</span><span class=\"photo-name-tail\">Monde</span>",
+            "title": "Let’s learn, <em>exercise</em><br>and <span class=\"accent-sage\">build connections</span><br>together.",
+            "desc": "FitMonde is a non-profit community collective in Greater Montréal, created to support immigrants and Montréal residents. Here, we learn, stay active and build connections together so we can create healthier, more fulfilling lives — because when we care for ourselves, we also help make the world around us better.",
+            "cta1": "Explore classes and activities",
+            "cta2": "Register",
+            "cardKicker": "Services",
+            "cardTitle": "What you'll find at FitMonde",
+            "cardDesc": "A quick snapshot of our classes, activities and contact options if you have questions.",
+            "q1": "Free French and English classes adapted to your level",
+            "q2": "Sports, wellness, gatherings and social programs",
+            "info1": {
+                "label": "Email"
+            },
+            "info2": {
+                "label": "Phone"
+            },
+            "cardNote": "Have a question or want to take part? Contact us by phone or email and we’ll point you to the right program.",
+            "qMath": "Free math classes for children",
+            "info3": {
+                "label": "Address"
+            }
+        },
+        "services": {
+            "label": "Services",
+            "title": "Activities to learn, move and connect.",
+            "desc": "Four complementary ways to take part in FitMonde: learn, move, discover and get support based on your needs.",
+            "s1": {
+                "title": "Free language classes",
+                "new": "Adapted to your level",
+                "l1": "French and English classes adapted to your level",
+                "l2": "Beginner, intermediate and advanced levels",
+                "l3": "A welcoming space for newcomers and long-time residents alike"
+            },
+            "s2": {
+                "title": "Sports activities",
+                "l1": "Corrective-movement workshops and energetic BodyMotion classes",
+                "l2": "Aquatic activities and water-based exercise",
+                "l3": "Skating, skiing and other seasonal sports activities"
+            },
+            "s3": {
+                "title": "Cultural activities",
+                "l1": "Social gatherings and community events",
+                "l2": "Learning from different cultures and experiences",
+                "l3": "Spaces for sharing and connection"
+            },
+            "s4": {
+                "title": "Workshops & support",
+                "l1": "Workshops on integration, well-being and community life",
+                "l2": "Support with language and cultural barriers",
+                "l3": "Resources to participate more easily in local and community life"
+            }
+        },
+        "why": {
+            "label": "Why FitMonde",
+            "title": "A non-profit collective serving the community.",
+            "desc": "Our role is to turn everyday needs — learning, staying active and meeting people — into practical experiences that strengthen community life.",
+            "c1": {
+                "tag": "Education",
+                "title": "Learning and growth",
+                "desc": "Classes and workshops to improve your French or English, pick up useful skills and build confidence — at any age and at any stage of your life here."
+            },
+            "c2": {
+                "tag": "Connection",
+                "title": "Meeting people and belonging",
+                "desc": "A warm space to meet new people, reduce isolation and build lasting connections in your neighbourhood."
+            },
+            "c3": {
+                "tag": "Accessible",
+                "title": "Free or low-cost",
+                "desc": "We prioritize free or very low-cost formats so that price does not become a barrier to participation."
+            }
+        },
+        "cta": {
+            "title": "Would you like to join us?",
+            "btn1": "Registration form",
+            "btn2": "Take the survey",
+            "btnResume": "Send your résumé"
+        },
+        "gallery": {
+            "label": "Gallery",
+            "title": "Moments that bring people together.",
+            "desc": "A look at our activities, workshops and gatherings, where newcomers and long-time Montrealers meet.",
+            "g1": {
+                "caption": "Outdoor community gatherings",
+                "date": "Moving and building connections together"
+            },
+            "g2": {
+                "caption": "Sports and wellness activities",
+                "date": "Moving together in a welcoming space"
+            },
+            "g3": {
+                "caption": "Free language classes",
+                "date": "French and English, adapted to your level"
+            },
+            "g4": {
+                "caption": "Modern tools for language learning",
+                "date": "Interactive learning with educational apps"
+            },
+            "g5": {
+                "caption": "Outdoor discoveries",
+                "date": "A refreshing outing close to animals and nature"
+            },
+            "note": "Have photos from FitMonde activities?",
+            "noteLink": "Send them to us",
+            "prev": "Previous photo",
+            "next": "Next photo",
+            "choose": "Choose a photo"
+        },
+        "events": {
+            "label": "Classes and activities",
+            "title": "FitMonde classes",
+            "e1": {
+                "title": "Sports classes",
+                "tag": "Sports",
+                "when": "Registration required",
+                "sport1": "Skating",
+                "sport2": "Aquafitness",
+                "sport3": "Somatic corrective movement",
+                "sport4": "Body Motion"
+            },
+            "e2": {
+                "title": "English classes",
+                "desc": "Free classes adapted to your level",
+                "tag": "Language",
+                "when": "Registration required"
+            },
+            "e3": {
+                "title": "French classes",
+                "desc": "Free classes adapted to your level",
+                "tag": "Language",
+                "when": "Registration required"
+            },
+            "e4": {
+                "title": "Math classes for children",
+                "desc": "Free classes for children · Limited places, registration required",
+                "tag": "Children",
+                "when": "Registration required"
+            },
+            "side": {
+                "title": "Class information and registration",
+                "desc": "View class days and times and register online using the button below.",
+                "btn": "514 746-2309",
+                "register": "Register for classes",
+                "note": {
+                    "title": "Please note:",
+                    "desc": "Places are limited in every class. Please register as soon as possible to secure your spot."
+                },
+                "help": "Questions? Call us."
+            }
+        },
+        "about": {
+            "label": "About",
+            "title": "Well-being, culture and education, within reach for everyone.",
+            "p1": "FitMonde is a non-profit community collective founded in Québec after the pandemic, in response to the need to reconnect, move and rebuild community ties.",
+            "p2": "Today, our educational, cultural and sports activities create opportunities to grow, stay active and build meaningful connections across Greater Montréal.",
+            "v1": "Education",
+            "v2": "Well-being",
+            "v3": "All age groups",
+            "stat1": "Sports disciplines",
+            "stat2": "Educational classes",
+            "stat3": "Non-profit",
+            "stat4": "People who joined our classes",
+            "quote": "FitMonde — Together, for our well-being and a healthier community."
+        },
+        "contact": {
+            "label": "Contact",
+            "title": "Get in touch",
+            "desc": "Questions about a class, registration or partnership? Email us, call us or come meet us in Saint-Lambert.",
+            "email": {
+                "label": "Email"
+            },
+            "phone": {
+                "label": "Phone"
+            },
+            "address": {
+                "label": "Address"
+            }
+        },
+        "footer": {
+            "copy": "© 2026 FitMonde — a non-profit community collective. All rights reserved."
+        }
+    },
+    "fa": {
+        "nav": {
+            "events": "برنامه‌ها",
+            "gallery": "گالری",
+            "services": "خدمات",
+            "about": "درباره ما",
+            "contact": "تماس",
+            "register": "ثبت‌نام"
+        },
+        "hero": {
+            "photoCategory": "مجموعهٔ عام‌المنفعهٔ",
+            "photoName": "<span class=\"photo-name-lead\">فیت‌</span><span class=\"photo-name-tail\">موند</span>",
+            "title": "با هم یاد بگیریم، <em>ورزش کنیم</em><br>و <span class=\"accent-sage\">ارتباط بسازیم</span>.",
+            "desc": "فیت‌موند یک مجموعه عام‌المنفعه (Non‑Profit) در مونترال بزرگ است که با هدف حمایت از مهاجران و ساکنان مونترال شکل گرفته است. اینجا کنار هم یاد می‌گیریم، ورزش می‌کنیم و ارتباط می‌سازیم تا زندگی سالم‌تر و زیباتری برای خودمان بسازیم؛ چون باور داریم وقتی حال ما بهتر باشد، دنیای اطرافمان هم جای بهتری می‌شود.",
+            "cta1": "مشاهده کلاس‌ها و برنامه‌ها",
+            "cta2": "ثبت‌نام",
+            "cardKicker": "خدمات",
+            "cardTitle": "در فیت‌موند چه چیزهایی پیدا می‌کنی؟",
+            "cardDesc": "",
+            "q1": "کلاس‌های رایگان فرانسه و انگلیسی متناسب با سطح شما",
+            "q2": "ورزش، تندرستی، دورهمی و برنامه‌های اجتماعی",
+            "info1": {
+                "label": "ایمیل"
+            },
+            "info2": {
+                "label": "تلفن"
+            },
+            "cardNote": "اگر سؤال دارید یا می‌خواهید در یکی از برنامه‌ها شرکت کنید، از طریق تلفن یا ایمیل با ما در تماس باشید تا شما را به گزینه‌ی مناسب راهنمایی کنیم.",
+            "qMath": "کلاس‌های رایگان ریاضی ویژه کودکان",
+            "info3": {
+                "label": "آدرس"
+            }
+        },
+        "services": {
+            "label": "خدمات",
+            "title": "برنامه‌هایی برای یادگیری، حرکت و ارتباط.",
+            "desc": "چهار مسیر مکمل برای همراه شدن با فیت‌موند: یادگیری، تحرک، تجربه‌های فرهنگی و دریافت راهنمایی متناسب با نیاز شما.",
+            "s1": {
+                "title": "کلاس‌های زبان رایگان",
+                "new": "متناسب با سطح شما",
+                "l1": "کلاس‌های فرانسه و انگلیسی متناسب با سطح شما",
+                "l2": "سطوح مبتدی، متوسط و پیشرفته",
+                "l3": "فضایی دوستانه، هم برای تازه‌واردان و هم برای ساکنان قدیمی مونترال"
+            },
+            "s2": {
+                "title": "فعالیت‌های ورزشی",
+                "l1": "کارگاه‌های حرکات اصلاحی و کلاس‌های پرانرژی BodyMotion",
+                "l2": "ورزش‌های آبی و تمرینات آکواتیک در آب",
+                "l3": "پاتیناژ، اسکی، اسکیت و دیگر فعالیت‌های ورزشی فصلی"
+            },
+            "s3": {
+                "title": "فعالیت‌های فرهنگی",
+                "l1": "دورهمی‌ها و رویدادهای اجتماعی",
+                "l2": "آشنایی با فرهنگ‌ها و تجربه‌های مختلف",
+                "l3": "فضایی برای گفت‌وگو و ارتباط"
+            },
+            "s4": {
+                "title": "کارگاه‌ها و همراهی",
+                "l1": "کارگاه‌هایی درباره یکپارچگی، تندرستی و زندگی اجتماعی",
+                "l2": "کمک برای عبور از چالش‌های زبانی و فرهنگی",
+                "l3": "اطلاعات کاربردی برای مشارکت راحت‌تر در زندگی محلی و اجتماعی"
+            }
+        },
+        "why": {
+            "label": "چرا فیت‌موند",
+            "title": "یک مجموعه عام‌المنفعه در خدمت جامعه.",
+            "desc": "نقش فیت‌موند این است که نیازهای ساده‌ای مثل یادگیری، فعال ماندن و آشنایی با دیگران را به تجربه‌هایی واقعی و جامعه‌ساز تبدیل کند.",
+            "c1": {
+                "tag": "آموزش",
+                "title": "آموزش و رشد",
+                "desc": "کلاس‌ها و کارگاه‌هایی برای تقویت زبان فرانسه و انگلیسی، یادگیری مهارت‌های کاربردی و افزایش اعتمادبه‌نفس؛ در هر سن و هر مرحله از زندگی."
+            },
+            "c2": {
+                "tag": "همراهی",
+                "title": "ارتباط و همراهی",
+                "desc": "فضایی گرم و صمیمی برای آشنایی با افراد جدید، کاهش احساس تنهایی و ساختن ارتباط‌های اجتماعی معنادار در محله."
+            },
+            "c3": {
+                "tag": "دسترسی",
+                "title": "رایگان یا کم‌هزینه",
+                "desc": "تا حد امکان برنامه‌ها را رایگان یا با هزینه‌ای بسیار کم برگزار می‌کنیم تا هزینه مانعی برای شرکت کردن نباشد."
+            }
+        },
+        "cta": {
+            "title": "دوست دارید همراه ما شوید؟",
+            "btn1": "فرم ثبت‌نام",
+            "btn2": "شرکت در نظرسنجی",
+            "btnResume": "ارسال رزومه"
+        },
+        "gallery": {
+            "label": "گالری",
+            "title": "لحظه‌های واقعی، ارتباط‌های ماندگار.",
+            "desc": "نگاهی کوتاه به فعالیت‌ها، کارگاه‌ها و دورهمی‌های فیت‌موند؛ جایی که تازه‌واردان و ساکنان قدیمی مونترال کنار هم هستند.",
+            "g1": {
+                "caption": "دورهمی‌های اجتماعی در فضای باز",
+                "date": "حرکت و ساختن ارتباط در کنار هم"
+            },
+            "g2": {
+                "caption": "فعالیت‌های ورزشی و تندرستی",
+                "date": "حرکت در کنار هم، در فضایی دوستانه"
+            },
+            "g3": {
+                "caption": "کلاس‌های رایگان زبان",
+                "date": "فرانسه و انگلیسی، متناسب با سطح شما"
+            },
+            "g4": {
+                "caption": "ابزارهای نوین برای آموزش زبان",
+                "date": "یادگیری تعاملی با اپلیکیشن‌های آموزشی"
+            },
+            "g5": {
+                "caption": "تجربه‌های تازه در فضای باز",
+                "date": "گردشی دل‌نشین در کنار حیوانات و طبیعت"
+            },
+            "note": "از برنامه‌های فیت‌موند عکس دارید؟",
+            "noteLink": "برای ما بفرستید",
+            "prev": "عکس قبلی",
+            "next": "عکس بعدی",
+            "choose": "انتخاب عکس"
+        },
+        "events": {
+            "label": "کلاس‌ها و برنامه‌ها",
+            "title": "کلاس‌های فیت‌موند",
+            "e1": {
+                "title": "کلاس‌های ورزشی",
+                "tag": "ورزش",
+                "when": "با ثبت‌نام",
+                "sport1": "پاتیناژ",
+                "sport2": "آکوافیتنس (ورزش در آب)",
+                "sport3": "حرکات اصلاحی با رویکرد سوماتیک",
+                "sport4": "بادی موشن (Body Motion)"
+            },
+            "e2": {
+                "title": "کلاس آموزش زبان انگلیسی",
+                "desc": "کلاس رایگان متناسب با سطح شما",
+                "tag": "زبان",
+                "when": "با ثبت‌نام"
+            },
+            "e3": {
+                "title": "کلاس آموزش زبان فرانسه",
+                "desc": "کلاس رایگان متناسب با سطح شما",
+                "tag": "زبان",
+                "when": "با ثبت‌نام"
+            },
+            "e4": {
+                "title": "کلاس ریاضی ویژه کودکان",
+                "desc": "کلاس رایگان ویژه کودکان؛ ظرفیت محدود و ثبت‌نام الزامی است.",
+                "tag": "کودکان",
+                "when": "با ثبت‌نام"
+            },
+            "side": {
+                "title": "اطلاعات کلاس‌ها و ثبت‌نام",
+                "desc": "برای مشاهدهٔ روزها و ساعت‌های برگزاری کلاس‌ها و ثبت‌نام آنلاین، روی دکمهٔ زیر بزنید.",
+                "btn": "514 746-2309",
+                "register": "ثبت‌نام در کلاس‌ها",
+                "note": {
+                    "title": "توجه :",
+                    "desc": "ظرفیت تمامی کلاس‌ها محدود است. لطفاً برای رزرو جای خود، هرچه سریع‌تر ثبت‌نام کنید."
+                },
+                "help": "اگر سؤالی دارید، با ما تماس بگیرید."
+            }
+        },
+        "about": {
+            "label": "درباره ما",
+            "title": "تندرستی، فرهنگ و آموزش، در دسترس همه.",
+            "p1": "فیت‌موند یک مجموعه عام‌المنفعه و جامعه‌محور در کبک است که پس از دوران همه‌گیری شکل گرفت؛ زمانی که بسیاری از افراد به فضایی برای ارتباط دوباره، تحرک و بازیابی حس تعلق نیاز داشتند.",
+            "p2": "امروز برنامه‌های آموزشی، فرهنگی و ورزشی فیت‌موند فرصت‌هایی برای رشد، فعال ماندن و ساختن ارتباط‌های معنادار در مونترال بزرگ ایجاد می‌کنند.",
+            "v1": "آموزش",
+            "v2": "تندرستی",
+            "v3": "مناسب برای همه رده‌های سنی",
+            "stat1": "رشته‌های ورزشی",
+            "stat2": "تعداد کلاس‌های آموزشی",
+            "stat3": "عام‌المنفعه",
+            "stat4": "شرکت‌کنندگان در کلاس‌ها",
+            "quote": "فیت‌موند؛ با هم، برای حال بهتر و جامعه‌ای سالم‌تر."
+        },
+        "contact": {
+            "label": "تماس",
+            "title": "با ما در تماس باشید",
+            "desc": "برای پرسش درباره کلاس‌ها، ثبت‌نام یا همکاری، می‌توانید ایمیل بزنید، تماس بگیرید یا در سن‌لامبر با ما در ارتباط باشید.",
+            "email": {
+                "label": "ایمیل"
+            },
+            "phone": {
+                "label": "تلفن"
+            },
+            "address": {
+                "label": "آدرس"
+            }
+        },
+        "footer": {
+            "copy": "© ۲۰۲۶ فیت‌موند — مجموعه عام‌المنفعه (Non‑Profit). همه‌ی حقوق محفوظ است."
+        }
+    }
+};
+
+  let currentLang = 'fr';
+  function getNestedKey(obj, path) { return path.split('.').reduce((o, k) => (o && o[k] !== undefined ? o[k] : null), obj); }
+  function applyTranslations(lang, remember = true) {
+    const t = translations[lang];
+    if (!t) return;
+    currentLang = lang;
+    const isRTL = lang === 'fa';
+    document.documentElement.lang = lang;
+    document.documentElement.dir = isRTL ? 'rtl' : 'ltr';
+    document.querySelectorAll('[data-i18n]').forEach(el => { const val = getNestedKey(t, el.dataset.i18n); if (val !== null) el.textContent = val; });
+    document.querySelectorAll('[data-i18n-html]').forEach(el => { const val = getNestedKey(t, el.dataset.i18nHtml); if (val !== null) el.innerHTML = val; });
+    document.querySelectorAll('[data-i18n-aria]').forEach(el => { const val = getNestedKey(t, el.dataset.i18nAria); if (val !== null) el.setAttribute('aria-label', val); });
+    document.querySelectorAll('[data-i18n-alt]').forEach(el => { const val = getNestedKey(t, el.dataset.i18nAlt); if (val !== null) el.setAttribute('alt', val); });
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    const titles = { fr:'FitMonde | Collectif communautaire à but non lucratif à Montréal', en:'FitMonde | Non-profit community collective in Montréal', fa:'فیت‌موند | مجموعه عام‌المنفعه (Non‑Profit) در مونترال' };
+    const descriptions = { fr:"FitMonde est un collectif communautaire à but non lucratif du Grand Montréal. Cours, sport, bien-être et activités communautaires, gratuits ou à faible coût, ouverts à tous : nouveaux arrivants, immigrants et résidents de longue date.", en:"FitMonde is a non-profit community collective in Greater Montréal. Classes, sports, wellness and community activities — free or low-cost and open to everyone: newcomers, immigrants and long-time residents.", fa:"فیت‌موند یک مجموعه عام‌المنفعه (Non‑Profit) در مونترال بزرگ است. کلاس‌ها و برنامه‌های آموزشی، ورزشی، تندرستی و اجتماعی ما رایگان یا کم‌هزینه و برای همه‌ی اعضای جامعه باز هستند." };
+    document.title = titles[lang];
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) metaDesc.setAttribute('content', descriptions[lang]);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogTitle) ogTitle.setAttribute('content', titles[lang]);
+    if (ogDesc) ogDesc.setAttribute('content', descriptions[lang]);
+    if (remember) {
+      try { localStorage.setItem('fitmonde-language-choice', lang); } catch(e) {}
+    }
+  }
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      applyTranslations(btn.dataset.lang);
+      if (btn.dataset.mobile) closeMobileMenu();
+    });
+  });
+  const topbar = document.getElementById('topbar');
+  window.addEventListener('scroll', () => { topbar.classList.toggle('scrolled', window.scrollY > 12); }, { passive: true });
+  const hamburger = document.getElementById('hamburger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  function closeMobileMenu() {
+    if (mobileMenu.contains(document.activeElement)) hamburger.focus();
+    mobileMenu.classList.remove('open');
+    hamburger.classList.remove('is-open');
+    hamburger.setAttribute('aria-expanded', 'false');
+    mobileMenu.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+  hamburger.addEventListener('click', () => {
+    const open = mobileMenu.classList.toggle('open');
+    hamburger.classList.toggle('is-open', open);
+    hamburger.setAttribute('aria-expanded', open);
+    mobileMenu.setAttribute('aria-hidden', String(!open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) mobileMenu.querySelector('button, a')?.focus();
+  });
+  mobileMenu.querySelectorAll('a.mobile-link, a.btn').forEach(link => { link.addEventListener('click', closeMobileMenu); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMobileMenu(); });
+  window.addEventListener('resize', () => { if (window.innerWidth > 1040 && mobileMenu.classList.contains('open')) closeMobileMenu(); });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } }); }, { threshold: 0.10 });
+  reveals.forEach(el => observer.observe(el));
+  /* ---------- Gallery slider: one photo per slide, swipe + arrows + dots ---------- */
+  (function initGallerySlider() {
+    const slider = document.getElementById('gallerySlider');
+    if (!slider) return;
+    const track   = document.getElementById('galleryTrack');
+    const slides  = Array.from(track.children);
+    const dotsBox = document.getElementById('galleryDots');
+    const counter = document.getElementById('galleryCounter');
+    const prevBtn = document.getElementById('galleryPrev');
+    const nextBtn = document.getElementById('galleryNext');
+    if (!slides.length) return;
+    let index = 0;
+
+    slides.forEach((slide, i) => {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'gallery-dot';
+      dot.setAttribute('aria-label', String(i + 1));
+      dot.addEventListener('click', () => goTo(i));
+      dotsBox.appendChild(dot);
+    });
+    const dots = Array.from(dotsBox.children);
+
+    function goTo(i) {
+      index = (i + slides.length) % slides.length;
+      track.style.transform = 'translateX(' + (-index * 100) + '%)';
+      dots.forEach((d, k) => { d.classList.toggle('active', k === index); d.setAttribute('aria-pressed', k === index ? 'true' : 'false'); });
+      slides.forEach((sl, k) => { sl.setAttribute('aria-hidden', k === index ? 'false' : 'true'); });
+      if (counter) counter.textContent = (index + 1) + ' / ' + slides.length;
+    }
+    const next = () => goTo(index + 1);
+    const prev = () => goTo(index - 1);
+
+    nextBtn.addEventListener('click', next);
+    prevBtn.addEventListener('click', prev);
+
+    slider.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    });
+
+    /* touch / swipe */
+    let startX = 0, startY = 0, tracking = false;
+    slider.addEventListener('touchstart', e => {
+      startX = e.touches[0].clientX; startY = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    slider.addEventListener('touchend', e => {
+      if (!tracking) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { dx < 0 ? next() : prev(); }
+    }, { passive: true });
+
+    goTo(0);
+  })();
+
+  (function init() {
+    let saved;
+    try { saved = localStorage.getItem('fitmonde-language-choice'); } catch(e) {}
+    if (saved && translations[saved]) {
+      applyTranslations(saved, false);
+      return;
+    }
+    const browser = (navigator.language || navigator.userLanguage || 'fr').toLowerCase();
+    if (browser.startsWith('fa')) applyTranslations('fa', false);
+    else if (browser.startsWith('en')) applyTranslations('en', false);
+    else applyTranslations('fr', false);
+  })();
+  </script>
+</body>
+</html>
